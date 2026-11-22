@@ -523,7 +523,7 @@ def main(name, script, idle_throttle=0.02, mid_only=None):
     lv = json.load(open(sl.LEVELS))
     lv["engines"][name] = {"class": old.get("class", "petrol"), "kind": old.get("kind", d["kind"]), "cylinders": d["cyl"],
                            "steps": rows, "source": "enginesim", "curve": knots,
-                           "engine_layer": ENGINE_LAYER, "method": "forward-loop", "script": script, "volumes": sl.VOLUMES,  # Master x layer (10.9x = +21 dB, SoundProbe 2026-11-07): every set at the Carrera GT's structure (LOUDNESS_DB)
+                           "engine_layer": ENGINE_LAYER, "method": "forward-loop", "script": script, "volumes": sl.volumes(old.get("kind", d["kind"])),  # Master x layer (10.9x = +21 dB, SoundProbe 2026-11-07): every set at the Carrera GT's structure (LOUDNESS_DB)
                            # the game does not keep steps in phase: a crossfade over the whole spacing was heard as
                            # static on fast revs, so blend only near each midpoint (vanilla blends half its spacing)
                            "crossfade": spacing // 2, "jitter": JITTER, "pitch": pitch,

@@ -27,6 +27,15 @@ PAIR = {"car": (-19.0, -7.0)}
 # one with layer multipliers) was the loud one -> MasterVolume looks ignored. 1.8 on both layers: +5 dB if it is,
 # +15 dB if both apply; either sits between take 8 (too low) and take 3 (+20, earrape).
 VOLUMES = {"MasterVolume": 3.2, "EngineVolumeMultiplier": 3.4, "ExhaustVolumeMultiplier": 3.4}  # +2.5 dB after the first engine-sim test ("louder engine")
+# 2026-11-23, a player: the new engines are "WAY too loud" next to the older MoreTuning engines. Those play
+# through SoundCues whose gain chain (cue x0.5, rpm/throttle modulators) drops far harder at part throttle on cars
+# than on trucks (FlatEngines/cue_gain.py), so the layers come down by kind: car -7.7, pickup -5.5, truck -3 dB.
+LAYER_BY_KIND = {"car": 1.4, "pickup": 1.8, "truck": 2.4}
+
+
+def volumes(kind):
+    g = LAYER_BY_KIND.get(kind, VOLUMES["EngineVolumeMultiplier"])
+    return dict(VOLUMES, EngineVolumeMultiplier=g, ExhaustVolumeMultiplier=g)
 ENGINE_DB = -5.0  # intake/mechanical layer under the exhaust note
 SEG = 2.5
 # Take 5: renders from the patched generator (es_src, enginesound_mt.linux: per-combustion variation + exhaust flow
@@ -307,7 +316,7 @@ def build(name):
         print(f"{k:5d} rpm  exhaust {lufs(ex):6.2f}  engine {lufs(eng):6.2f}  pair {pair:6.2f} (target {want:6.2f})  buzz {bz:+.1f} dB  loop {len(ex) / SR:.1f} s")
     lv = json.load(open(LEVELS))
     lv["engines"][name] = {"class": "petrol", "kind": kind, "cylinders": cyl, "steps": rows,
-                           "source": "synth", "method": "pingpong", "volumes": VOLUMES}
+                           "source": "synth", "method": "pingpong", "volumes": volumes(kind)}
     json.dump(lv, open(LEVELS, "w"), indent=1)
     preview(name, loops, d["idle"], d["top"])
 

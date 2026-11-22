@@ -84,8 +84,8 @@
    "script": "mt_gen_rs3five.mr",
    "volumes": {
     "MasterVolume": 3.2,
-    "EngineVolumeMultiplier": 3.4,
-    "ExhaustVolumeMultiplier": 3.4
+    "EngineVolumeMultiplier": 1.4,
+    "ExhaustVolumeMultiplier": 1.4
    },
    "crossfade": 500,
    "jitter": 0.05,
@@ -202,8 +202,8 @@
    "script": "mt_gen_s65.mr",
    "volumes": {
     "MasterVolume": 3.2,
-    "EngineVolumeMultiplier": 3.4,
-    "ExhaustVolumeMultiplier": 3.4
+    "EngineVolumeMultiplier": 1.4,
+    "ExhaustVolumeMultiplier": 1.4
    },
    "crossfade": 500,
    "jitter": 0.05,
@@ -319,8 +319,8 @@
    "script": "mt_gen_voodoo.mr",
    "volumes": {
     "MasterVolume": 3.2,
-    "EngineVolumeMultiplier": 3.4,
-    "ExhaustVolumeMultiplier": 3.4
+    "EngineVolumeMultiplier": 1.4,
+    "ExhaustVolumeMultiplier": 1.4
    },
    "crossfade": 500,
    "jitter": 0.05,
@@ -426,8 +426,8 @@
    "script": "mt_ir_minimal_muffling_01.mr",
    "volumes": {
     "MasterVolume": 3.2,
-    "EngineVolumeMultiplier": 3.4,
-    "ExhaustVolumeMultiplier": 3.4
+    "EngineVolumeMultiplier": 1.4,
+    "ExhaustVolumeMultiplier": 1.4
    },
    "crossfade": 500,
    "jitter": 0.05,
@@ -512,8 +512,8 @@
    "script": "mt_gen_sbc350.mr",
    "volumes": {
     "MasterVolume": 3.2,
-    "EngineVolumeMultiplier": 3.4,
-    "ExhaustVolumeMultiplier": 3.4
+    "EngineVolumeMultiplier": 1.4,
+    "ExhaustVolumeMultiplier": 1.4
    },
    "crossfade": 500,
    "jitter": 0.05,
@@ -599,8 +599,8 @@
    "script": "mt_gen_hemi426.mr",
    "volumes": {
     "MasterVolume": 3.2,
-    "EngineVolumeMultiplier": 3.4,
-    "ExhaustVolumeMultiplier": 3.4
+    "EngineVolumeMultiplier": 1.4,
+    "ExhaustVolumeMultiplier": 1.4
    },
    "crossfade": 500,
    "jitter": 0.05,
@@ -706,8 +706,8 @@
    "script": "mt_gen_4age.mr",
    "volumes": {
     "MasterVolume": 3.2,
-    "EngineVolumeMultiplier": 3.4,
-    "ExhaustVolumeMultiplier": 3.4
+    "EngineVolumeMultiplier": 1.4,
+    "ExhaustVolumeMultiplier": 1.4
    },
    "crossfade": 500,
    "jitter": 0.05,
@@ -803,8 +803,8 @@
    "script": "mt_gen_4g63t.mr",
    "volumes": {
     "MasterVolume": 3.2,
-    "EngineVolumeMultiplier": 3.4,
-    "ExhaustVolumeMultiplier": 3.4
+    "EngineVolumeMultiplier": 1.4,
+    "ExhaustVolumeMultiplier": 1.4
    },
    "crossfade": 500,
    "jitter": 0.05,
@@ -886,8 +886,8 @@
    "script": "mt_gen_series60.mr",
    "volumes": {
     "MasterVolume": 3.2,
-    "EngineVolumeMultiplier": 3.4,
-    "ExhaustVolumeMultiplier": 3.4
+    "EngineVolumeMultiplier": 2.4,
+    "ExhaustVolumeMultiplier": 2.4
    },
    "crossfade": 100,
    "jitter": 0.05,
@@ -1040,8 +1040,8 @@
    "script": "mt_gen_cat3406e.mr",
    "volumes": {
     "MasterVolume": 3.2,
-    "EngineVolumeMultiplier": 3.4,
-    "ExhaustVolumeMultiplier": 3.4
+    "EngineVolumeMultiplier": 2.4,
+    "ExhaustVolumeMultiplier": 2.4
    },
    "crossfade": 50,
    "jitter": 0.05,
@@ -1156,8 +1156,8 @@
    },
    "volumes": {
     "MasterVolume": 3.2,
-    "EngineVolumeMultiplier": 3.4,
-    "ExhaustVolumeMultiplier": 3.4
+    "EngineVolumeMultiplier": 2.4,
+    "ExhaustVolumeMultiplier": 2.4
    },
    "idle_exhaust_ratio": null,
    "loudness_db": 2,
@@ -1263,8 +1263,8 @@
    },
    "volumes": {
     "MasterVolume": 3.2,
-    "EngineVolumeMultiplier": 3.4,
-    "ExhaustVolumeMultiplier": 3.4
+    "EngineVolumeMultiplier": 2.4,
+    "ExhaustVolumeMultiplier": 2.4
    },
    "idle_exhaust_ratio": null,
    "loudness_db": 2,
@@ -1422,8 +1422,8 @@
    "script": "mt_gen_8v92.mr",
    "volumes": {
     "MasterVolume": 3.2,
-    "EngineVolumeMultiplier": 3.4,
-    "ExhaustVolumeMultiplier": 3.4
+    "EngineVolumeMultiplier": 2.4,
+    "ExhaustVolumeMultiplier": 2.4
    },
    "crossfade": 50,
    "jitter": 0.05,
@@ -1550,8 +1550,8 @@
    ],
    "volumes": {
     "MasterVolume": 3.2,
-    "EngineVolumeMultiplier": 3.4,
-    "ExhaustVolumeMultiplier": 3.4
+    "EngineVolumeMultiplier": 1.8,
+    "ExhaustVolumeMultiplier": 1.8
    },
    "idle_exhaust_ratio": null,
    "loudness_db": 2,
@@ -1701,8 +1701,8 @@
    ],
    "volumes": {
     "MasterVolume": 3.2,
-    "EngineVolumeMultiplier": 3.4,
-    "ExhaustVolumeMultiplier": 3.4
+    "EngineVolumeMultiplier": 1.8,
+    "ExhaustVolumeMultiplier": 1.8
    },
    "idle_exhaust_ratio": null,
    "loudness_db": 2,
@@ -1860,8 +1860,8 @@
    "script": "mt_gen_ntc400.mr",
    "volumes": {
     "MasterVolume": 3.2,
-    "EngineVolumeMultiplier": 3.4,
-    "ExhaustVolumeMultiplier": 3.4
+    "EngineVolumeMultiplier": 2.4,
+    "ExhaustVolumeMultiplier": 2.4
    },
    "crossfade": 50,
    "jitter": 0.05,
@@ -1934,8 +1934,8 @@
    "script": "mt_gen_isx15.mr",
    "volumes": {
     "MasterVolume": 3.2,
-    "EngineVolumeMultiplier": 3.4,
-    "ExhaustVolumeMultiplier": 3.4
+    "EngineVolumeMultiplier": 2.4,
+    "ExhaustVolumeMultiplier": 2.4
    },
    "crossfade": 85,
    "jitter": 0.05,
@@ -2072,8 +2072,8 @@
    "script": "mt_gen_c16.mr",
    "volumes": {
     "MasterVolume": 3.2,
-    "EngineVolumeMultiplier": 3.4,
-    "ExhaustVolumeMultiplier": 3.4
+    "EngineVolumeMultiplier": 2.4,
+    "ExhaustVolumeMultiplier": 2.4
    },
    "crossfade": 50,
    "jitter": 0.05,
@@ -2174,8 +2174,8 @@
    },
    "volumes": {
     "MasterVolume": 3.2,
-    "EngineVolumeMultiplier": 3.4,
-    "ExhaustVolumeMultiplier": 3.4
+    "EngineVolumeMultiplier": 2.4,
+    "ExhaustVolumeMultiplier": 2.4
    },
    "idle_exhaust_ratio": null,
    "loudness_db": 2,
@@ -2255,8 +2255,8 @@
    "script": "mt_gen_mp8.mr",
    "volumes": {
     "MasterVolume": 3.2,
-    "EngineVolumeMultiplier": 3.4,
-    "ExhaustVolumeMultiplier": 3.4
+    "EngineVolumeMultiplier": 2.4,
+    "ExhaustVolumeMultiplier": 2.4
    },
    "crossfade": 50,
    "jitter": 0.05,
@@ -2373,8 +2373,8 @@
    },
    "volumes": {
     "MasterVolume": 3.2,
-    "EngineVolumeMultiplier": 3.4,
-    "ExhaustVolumeMultiplier": 3.4
+    "EngineVolumeMultiplier": 2.4,
+    "ExhaustVolumeMultiplier": 2.4
    },
    "idle_exhaust_ratio": null,
    "loudness_db": 1,
@@ -2498,8 +2498,8 @@
    },
    "volumes": {
     "MasterVolume": 3.2,
-    "EngineVolumeMultiplier": 3.4,
-    "ExhaustVolumeMultiplier": 3.4
+    "EngineVolumeMultiplier": 1.8,
+    "ExhaustVolumeMultiplier": 1.8
    },
    "idle_exhaust_ratio": null,
    "loudness_db": 2,
@@ -2589,8 +2589,8 @@
    "script": "mt_gen_vp44.mr",
    "volumes": {
     "MasterVolume": 3.2,
-    "EngineVolumeMultiplier": 3.4,
-    "ExhaustVolumeMultiplier": 3.4
+    "EngineVolumeMultiplier": 1.8,
+    "ExhaustVolumeMultiplier": 1.8
    },
    "crossfade": 250,
    "jitter": 0.05,
@@ -2706,8 +2706,8 @@
    },
    "volumes": {
     "MasterVolume": 3.2,
-    "EngineVolumeMultiplier": 3.4,
-    "ExhaustVolumeMultiplier": 3.4
+    "EngineVolumeMultiplier": 2.4,
+    "ExhaustVolumeMultiplier": 2.4
    },
    "idle_exhaust_ratio": null,
    "loudness_db": 2,
@@ -2801,8 +2801,8 @@
    },
    "volumes": {
     "MasterVolume": 3.2,
-    "EngineVolumeMultiplier": 3.4,
-    "ExhaustVolumeMultiplier": 3.4
+    "EngineVolumeMultiplier": 2.4,
+    "ExhaustVolumeMultiplier": 2.4
    },
    "idle_exhaust_ratio": null,
    "loudness_db": 3,
@@ -2876,8 +2876,8 @@
    ],
    "volumes": {
     "MasterVolume": 3.2,
-    "EngineVolumeMultiplier": 3.4,
-    "ExhaustVolumeMultiplier": 3.4
+    "EngineVolumeMultiplier": 2.4,
+    "ExhaustVolumeMultiplier": 2.4
    },
    "idle_exhaust_ratio": null,
    "loudness_db": 3,
@@ -2965,8 +2965,8 @@
    ],
    "volumes": {
     "MasterVolume": 3.2,
-    "EngineVolumeMultiplier": 3.4,
-    "ExhaustVolumeMultiplier": 3.4
+    "EngineVolumeMultiplier": 2.4,
+    "ExhaustVolumeMultiplier": 2.4
    },
    "idle_exhaust_ratio": null,
    "loudness_db": 3,
@@ -3040,8 +3040,8 @@
    "script": "mt_gen_type1.mr",
    "volumes": {
     "MasterVolume": 3.2,
-    "EngineVolumeMultiplier": 3.4,
-    "ExhaustVolumeMultiplier": 3.4
+    "EngineVolumeMultiplier": 1.4,
+    "ExhaustVolumeMultiplier": 1.4
    },
    "crossfade": 500,
    "jitter": 0.05,
