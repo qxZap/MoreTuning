@@ -148,6 +148,10 @@ DOWNLOADS = [
     ("4 Plugins", "Time Keys", [], "mt_plugin_TimeKeys.dll",
      "Page Up sets the clock to noon, Page Down to midnight.",
      "Plugin Loader.", ""),
+    ("4 Plugins", "Fair Camera Configurations", [], "mt_plugin_FairCameraConfigurations.dll",
+     "Removes the see-through vehicle view: C goes third person, far, first person, on every vehicle, modded ones too.\n"
+     "Multiplayer: each player installs it for themselves; a server does not need it.",
+     "Plugin Loader.", ""),
     ("4 Plugins", "Performance", [], "mt_plugin_Performance.dll",
      "A frame-rate governor: eases the heaviest work when the frame rate stays low.",
      "Plugin Loader.", ""),
