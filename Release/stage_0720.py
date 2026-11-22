@@ -149,7 +149,7 @@ DOWNLOADS = [
      "Page Up sets the clock to noon, Page Down to midnight.",
      "Plugin Loader.", ""),
     ("4 Plugins", "Fair Camera Configurations", [], "mt_plugin_FairCameraConfigurations.dll",
-     "Removes the see-through vehicle view: C goes third person, far, first person, on every vehicle, modded ones too.\n"
+     "Removes the see-through vehicle view: C goes third person, far, first person.\n"
      "Multiplayer: each player installs it for themselves; a server does not need it.",
      "Plugin Loader.", ""),
     ("4 Plugins", "Performance", [], "mt_plugin_Performance.dll",
