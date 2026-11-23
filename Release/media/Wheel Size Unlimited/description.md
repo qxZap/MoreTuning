@@ -33,4 +33,6 @@ Upgrading from the old version: delete the old Wheel Size Unlimited pak (zzzProx
 
 ### Multiplayer
 
-Size and width work in single player and on a server you host. On someone else's server the server decides, and a vanilla server keeps 0.80 - 1.20.
+Size and width work in single player and on a server you host. On a dedicated server, the server decides: install the Plugin Loader and Wheel Size Unlimited on the server too (MotorTown\Binaries\Win64 of the server's folder), and it keeps your sizes.
+
+On a server without it, every vehicle that server knows is pulled back to 0.80 - 1.20 when you join, and your game saves that, so the size is lost and has to be set again in the garage. Your wheels did not break: the server reset them.

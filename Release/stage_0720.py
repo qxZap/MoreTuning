@@ -120,7 +120,8 @@ DOWNLOADS = [
      "Plugin Loader, Boater Town mod, Arini Map.", ""),
     ("4 Plugins", "Wheel Size Unlimited", [], "mt_plugin_WheelSizeUnlimited.dll",
      "Wheel radius and width tuning, and any wheel on any vehicle.",
-     "Plugin Loader.", ""),
+     "Plugin Loader.", "A dedicated server needs the Plugin Loader and this plugin too, or it pulls sizes back to "
+     "0.80 - 1.20 when a player joins (and their game saves that)."),
     ("4 Plugins", "Attachment Tweaks", [], "mt_plugin_AttachmentTweaks.dll",
      "Tools for any attachment: per-section lamp control, the placement clipboard.",
      "Plugin Loader.", "MoreAttachments."),
