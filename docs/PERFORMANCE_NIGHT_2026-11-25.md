@@ -42,3 +42,33 @@ Our own code: plugins ~0% self (the loader's `VERSION.dll` no longer appears at 
 6.1% on 11-24's boat profile). `mt_plugin_SuspensionTuning.dll` shows 38.5% *inclusive*, but it fires no traces and
 has 0% self; the profiler rebuilds stacks from return-address-looking values, so a stale frame is the likely reason.
 Session B (only Performance) settles whether the plugins cost anything.
+
+## Lean world on/off, bench off (session D, 03:26)
+
+Ten Ctrl+Delete toggles, 25 s apart, standing in the city:
+
+| pair | on | off |
+|---|---|---|
+| 1 | 47.9 | 40.7 |
+| 2 | 49.1 | 41.0 |
+| 3 | 49.8 | 42.0 |
+| 4 | 49.8 | 43.1 |
+| 5 | 50.0 | 42.5 |
+| **mean** | **49.3** | **41.9** |
+
+**Lean world: +17.7%**, every pair the same direction. (Earlier driving A/Bs were noisy because the scene changed.)
+
+## What the plugins cost, and the loader filter (sessions A, B, C)
+
+| session | setup | mean fps (lean world on) |
+|---|---|---|
+| A | all 28 plugins, new loader | 49.5 (long run, bench windows included) |
+| B | only Performance + MTNet | 49.3 (3 min) |
+| C | all plugins, the loader from before the watch filter | 47.7 (3 min) |
+
+- **The other plugins together cost nothing measurable** in the city (A vs B).
+- **The watch filter looks like +4%** (A vs C), from a single 3-minute C run; to be repeated.
+
+## Memory over 45 min standing still (session A)
+
+Private RAM 12.89 GB at 02:09 -> 13.01 GB at 02:49 (+0.12 GB); objects flat at 578k; handles ~7,800. **No leak.**
