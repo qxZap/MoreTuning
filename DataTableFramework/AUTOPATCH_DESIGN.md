@@ -71,4 +71,10 @@ says what it does and nothing more; credits the DataTable Framework; names no mo
 - Costs: fingerprint < 1 ms, pak indexes ~40 ms and scan + plan ~30 ms on the plugin thread; loading 1.3-3.5 s spread
   over 20-asset batches; apply ~5 ms on the game thread.
 - The early "3 of 53 loaded" run (12:01) was taken with the user's mods switched off -- unmounted paks.
-- Not yet: the dedicated-server run, the cache-hit run, the fix-pak writer ("dump").
+- **Cache hit (14:57)**: a rerun with the same paks read "cache hit 0485ea..., 59 candidate path(s) from the cache"
+  and skipped the pak indexes. (The run before it rescanned, rightly: BoaterTown_P.pak had been updated at 14:15.)
+- **Dedicated server (autobench SZ, 14:52)**: a throwaway server copy with the no-Slide test framework and Slide's paks:
+  19 candidates, 15 of 15 loaded, **14 tables added** to 4 composites: CharacterBodyParts 239 -> 248, Items 617 -> 664,
+  VehicleParts 889 -> 918, Vehicles 176 -> 181. **Apply 5.6 ms.** The real server was not touched (config unchanged,
+  copy deleted afterwards).
+- Not yet: the fix-pak writer ("dump").
