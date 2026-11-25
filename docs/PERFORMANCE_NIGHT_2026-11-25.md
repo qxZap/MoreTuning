@@ -257,3 +257,6 @@ So of Arini's ~28 fps, neither the treasure/wreck spawner count, nor the collisi
 moves it; what is left is the amount of content itself (576k live objects vs 439k) and the AI navigation over it.
 (Note: Arini's build.bat deploys into the game's Paks folder; a measurement build wrote C there once, caught by the hash
 check before the runs.)
+- Every run today was game-thread bound (one thread 97-98%, GPU 34-42% with the map on and off): lower resolution or
+  FSR would not raise the frame rate, and thinner foliage (render-side instances) likely would not either. The real
+  options for the map: keep it at ~60 fps, or trim actor-level content near where people drive. Stopped here.
