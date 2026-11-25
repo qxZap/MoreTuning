@@ -58,3 +58,17 @@ Generic on purpose, so the same planner can drive other patch kinds later (vehic
 
 Needs the Plugin Loader. The framework pak keeps working without it, just without the automatic additions. Page text
 says what it does and nothing more; credits the DataTable Framework; names no mod.
+
+## Results in game (ZMT Loader, 2026-11-25)
+
+- **Engine hook found at runtime**: OnParentTablesUpdated at exe+0x3ccee90, ParentTables at +0xb0 (every run).
+- **Proof run (13:57)** with a test framework that names no Slide table and without the SlideZone fix pak: pak
+  indexes read in 39 ms (62 candidates), 21 of 24 loaded (the 3 failures were Biceps, switched off in Mods [Review],
+  so not mounted), then **15 tables added**: Items +3 (rows 1,722 -> 1,769), VehicleParts +6 (2,742 -> 2,771),
+  Vehicles +5 (208 -> 213), CharacterBodyParts +1 (239 -> 248). **5.4 ms on the game thread.**
+- With the real framework (14:02): Biceps skipped as switched off, 7/7 loaded, 1 table the framework does not list
+  (VehicleParts_ProxyCaravanWheels) added -- its rows already exist under the same names (2,771 -> 2,771).
+- Costs: fingerprint < 1 ms, pak indexes ~40 ms and scan + plan ~30 ms on the plugin thread; loading 1.3-3.5 s spread
+  over 20-asset batches; apply ~5 ms on the game thread.
+- The early "3 of 53 loaded" run (12:01) was taken with the user's mods switched off -- unmounted paks.
+- Not yet: the dedicated-server run, the cache-hit run, the fix-pak writer ("dump").
