@@ -152,3 +152,19 @@ the later server runs.
    tonight (26 GB, then a verified 30 GB heap with Function ID, data archives, scalar references, shared returns,
    the stack and parameter passes all off) -- some pass grows without bound on these 150-175 MB exes. Next: analyse
    only the code around the hot functions (a selected address range), or find which analyzer blows up and turn it off.
+
+## Session G, after the firewall prompt was answered (09:33)
+
+The caller profile with lean world **off** (36.5 fps) against session F with it on (44.0 fps):
+
+| | lean on (F, 03:38) | lean off (G, 09:38) |
+|---|---|---|
+| exe+22970e0 tree walk | 14.3% | 9.4% |
+| exe+2495120 per-shape query step | not in the top list | 4.7% |
+
+- The ~17% chain (1d83080 -> ... -> 22970e0) **does not grow with lean world off** (its share falls as other work
+  appears): it is a fixed cost of the world, not the cars or the widgets/markers lean world throttles.
+- The per-shape query step appears only with lean world off: the parked cars' wheel traces, which lean world already
+  removes -- part of its +17.7%.
+- Next for the chain: what fixed per-frame work walks a query tree in the city (static world, the player's camera/
+  vehicle, AI navigation) -- an analysis of the code around 1d37200/1d83080 rather than the whole exe.
