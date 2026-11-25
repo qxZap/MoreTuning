@@ -227,3 +227,24 @@ next, with game-thread profiles of Arini on and off.
 - The profile mix barely changes (Blueprint VM self time +5 pts): more of the same per-frame work, not one new hot spot.
 - Handed to the Arini agent with A/B builds to try: coarser seabed cells (MTMI_SEABED_CELL_TILES=4), no or fewer treasure
   spawners, both. The bisection harness measures each build in ~5 min.
+
+### The Sea plugin and Arini build B (21:54-22:49), with the Arini agent
+
+Arini2 fixed the Sea plugin (b450b92afd: its crash-hunt body diagnostic, on by default, walked every treasure spawner
+within 300 m and every boat within 100 m each second; the spawners' Blueprint physics toggles budgeted to 20/s) and
+built B (wreck-loot spawners 4,601 -> 2,400, cut from the end: saves keep every kept spawner).
+
+| variant | round 1 | round 2 | mean |
+|---|---|---|---|
+| current Arini pak + new Sea | 58.6 | 59.6 | **59.1** (old Sea: ~52) |
+| current pak, no Sea | 61.5 | 61.5 | 61.5 |
+| B + new Sea | 58.7 | 58.5 | 58.6 |
+| B, no Sea | 62.7 | 63.3 | 63.0 |
+
+- **The Sea fix is worth ~+7 fps.** What the plugin still costs: ~2.4 fps. Its ~24% "on the stack" is mostly game work
+  under a hooked call, not its own.
+- **B is neutral** (-0.5, noise): the spawner count is not the lever. B left installed (no worse; the old pak is in
+  D:\MT\backup_paks\pak_ab_2026-11-25_2154\).
+- The remaining ~28 fps against the pak off is the game's own per-frame work over the map's content, spread out:
+  navigation/AI queries (exe+20103a0 +3.6 pts self), the scene-query chain exe+22970e0 (+2.1), physics. Next A/B asked
+  of Arini: the seabed props without collision (or without the props) -- is collision content the lever.
