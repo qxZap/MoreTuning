@@ -248,3 +248,12 @@ built B (wreck-loot spawners 4,601 -> 2,400, cut from the end: saves keep every 
 - The remaining ~28 fps against the pak off is the game's own per-frame work over the map's content, spread out:
   navigation/AI queries (exe+20103a0 +3.6 pts self), the scene-query chain exe+22970e0 (+2.1), physics. Next A/B asked
   of Arini: the seabed props without collision (or without the props) -- is collision content the lever.
+
+### Arini build C: the 1,137 seabed meshes without collision (23:08-23:36)
+
+Same sitting, alternating, new Sea: **B 60.4 / 60.2 = 60.3, C 58.6 / 59.1 = 58.9** -- flat. The seabed collision is not
+the lever either. B stays installed; C was a measurement only (no collision would let divers and hulls through the props).
+So of Arini's ~28 fps, neither the treasure/wreck spawner count, nor the collision split's cells, nor the seabed collision
+moves it; what is left is the amount of content itself (576k live objects vs 439k) and the AI navigation over it.
+(Note: Arini's build.bat deploys into the game's Paks folder; a measurement build wrote C there once, caught by the hash
+check before the runs.)
