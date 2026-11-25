@@ -215,3 +215,15 @@ after a 60 s settle. Two full replicates, the same order:
 **Arini's pak alone takes ~52 -> ~89 fps (+70%).** No other group moves the number beyond noise. The rest of the gap
 (~89 -> ~123) sits in the paks no group covered (MoreTuning family, Proxy's, AusV, Firebird, Teh's, ...) -- measured
 next, with game-thread profiles of Arini on and off.
+
+### Why Arini's pak costs that (21:05-21:28)
+
+- **Game-thread bound**, both ways: one thread at 97%, the GPU ~37-42% and VRAM ~11 GB either way. Traffic the same
+  (~460-490 cars), ticking actors +156 only. A third Arini-off run: 89.4 fps; the rest group off (MoreTuning family,
+  Proxy's, AusV, Firebird, Teh's...): 68.7 fps, so that group costs ~15 fps on top.
+- Object census (plugin object_census.cpp), Arini on vs off: World Partition streaming cells **16,545 vs 5,887**;
+  **6,935 MilitarySupplyBoxEmptySpawner_01_C** (the seabed treasure spawners) vs 0; interactable components +6,716;
+  static mesh actors +6,533, components +13,319.
+- The profile mix barely changes (Blueprint VM self time +5 pts): more of the same per-frame work, not one new hot spot.
+- Handed to the Arini agent with A/B builds to try: coarser seabed cells (MTMI_SEABED_CELL_TILES=4), no or fewer treasure
+  spawners, both. The bisection harness measures each build in ~5 min.
