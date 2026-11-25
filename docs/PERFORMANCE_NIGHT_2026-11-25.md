@@ -148,4 +148,7 @@ the later server runs.
    widgets/markers, slowing them harder (or hiding far ones) is the next lean-world saving.
 3. Keep: lean world (+17.7%), mirrors fix, Time Keys fix, the loader filter. Drop: AnimDistance (off), and consider
    NearUnseenCars/OwnMirrors (noise in the bench) -- harmless, but they earn nothing measurable.
-4. Server: a full Ghidra analysis of the server exe to name 55116f0 / 5443860 / 219df10.
+4. Server: naming 55116f0 / 5443860 / 219df10. A full Ghidra analysis of the server exe ran out of memory twice
+   tonight (26 GB, then a verified 30 GB heap with Function ID, data archives, scalar references, shared returns,
+   the stack and parameter passes all off) -- some pass grows without bound on these 150-175 MB exes. Next: analyse
+   only the code around the hot functions (a selected address range), or find which analyzer blows up and turn it off.
