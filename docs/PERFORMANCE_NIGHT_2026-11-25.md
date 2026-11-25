@@ -194,3 +194,24 @@ limit, so a CPU-side physics change may only show at the ~40-50 fps of the full-
 ZMT Loader real run with a framework that lists no Slide tables: pak indexes read fine (62 candidates in 47.7 ms),
 but loading by path failed (3 of 53 loaded, none a data table) -- under investigation (build 7be56df logs the failed
 paths).
+
+## Pak cost, leave-one-group-out (19:01-20:42), Gangjung bus stop, Biceps off
+
+Each run: the save restored, one group switched off in CustomPak.ini (UserEnabled=False), 150 s of 10 s fps windows
+after a 60 s settle. Two full replicates, the same order:
+
+| off | run 1 | run 2 |
+|---|---|---|
+| nothing (all on) | 53.3 | 50.6 |
+| **qxzap_arini_p (5.5 GB)** | **86.7** | **91.0** |
+| overlord_hx8 | 49.9 | 53.5 |
+| boatertown | 53.2 | 52.9 |
+| crispsky | 52.5 | 52.3 |
+| Slide's 4 paks | 52.4 | 52.6 |
+| Maja's 4 paks | 52.2 | 52.8 |
+| everything but the framework | 121.9 | 124.8 |
+| nothing again | 52.2 | 52.4 |
+
+**Arini's pak alone takes ~52 -> ~89 fps (+70%).** No other group moves the number beyond noise. The rest of the gap
+(~89 -> ~123) sits in the paks no group covered (MoreTuning family, Proxy's, AusV, Firebird, Teh's, ...) -- measured
+next, with game-thread profiles of Arini on and off.
