@@ -169,11 +169,12 @@ The caller profile with lean world **off** (36.5 fps) against session F with it 
 - Next for the chain: what fixed per-frame work walks a query tree in the city (static world, the player's camera/
   vehicle, AI navigation) -- an analysis of the code around 1d37200/1d83080 rather than the whole exe.
 
-## Midday tests (12:01-12:26), city spot, all mods on except Biceps_P (disabled in Mods [Review])
+## Midday tests (12:01-12:26), city spot -- with the user's mods switched OFF
 
-The world ran at ~118-120 fps with 484 cars -- against ~50 fps last night. The one setup difference found:
-**Biceps_P is disabled now** (the user also saw ~120 single-player vs ~40 with all mods). Biceps is the first suspect
-for the pak bisection.
+Correction (the user, 12:40): the user had **all mods disabled** at the time (CustomPak.ini read as enabled, so that
+file alone does not show it). Their own numbers: **no mods ~120 fps; all mods except Biceps ~70, ~50 in the city.**
+So the mods cost 40-60% of the frame rate even without Biceps, and these midday runs (118-120 fps, 484 cars) measured
+the game without that load -- which is why nothing below moved. Next: a pak bisection with the mods on.
 
 Cvar bench (2 rounds, 25 s windows):
 
