@@ -110,3 +110,42 @@ player, so a saving must never touch a vehicle within reach of any player, and m
 server copy session S ran from a new folder (D:\MT\autobench_server, deleted afterwards). It holds the foreground,
 so the client's menu can no longer be clicked. Allow/Cancel is the user's decision; it was left open. The client
 sessions G, C (repeat) and D (repeat) did not run.
+
+## Server follow-ups (04:00-04:35)
+
+**Performance on a dedicated server (new: commit 5a72798 in mt_loader).** With no player controller the plugin now
+uses the GameState as its world context, and lean world runs its position-free savings (parked cars: no controller,
+standing still -> engine/gearbox/actor tick off). On the server copy it engaged at once: "242 cars, 344 ticks off".
+**But the server's hot path did not shrink** (exe+55116f0 34.3%, 5443860 22.3% vs 30.5% / 21.3% without), so it is
+not parked cars' component ticks.
+
+**`bPauseSimulationWhileNoPlayers: true`** (server json): no change either (31.1% / 22.2%), and the server still never
+sleeps. So whatever those two functions run, an empty server runs it regardless of that setting.
+
+**Named server profile** (the plugin's vtable dump from the server copy): the hot functions sit in the game's own code
+next to `MTVehicleInteriorLight`, `MTDrone`, `MTParkingSpace`; 55116f0 is called mostly straight from exe+219df10 (23.7%),
+itself a large vector-math function, and via the world tick (2199110 -> 2062f30 -> 208afd0 / 1fdc890). None of them is
+a class virtual, so they are struct tick functions or helpers. Naming this path needs a real Ghidra analysis of the
+server exe (the full analysis ran out of memory twice on the client exe; a server-only run with ~32 GB is the next try).
+
+Verdict so far: **no cheap server win found tonight.** The empty server burns one core in the game's own vehicle-side
+code whatever we switch off; Performance's server mode is harmless and stays opt-in-able, but it does not touch this.
+
+## Safety incident found and fixed
+
+The earlier test harnesses (11-23 srvtest/memtest) built server copies from hard links, and writing the copy's
+DedicatedServerConfig.json wrote through into **the user's real server config** (name "memtest framework", web API
+port 8010, since 11-23 20:47). Restored 2026-11-25 04:15 (ZoomersNetwork test, 8080; the user's own changes kept),
+broken version kept as DedicatedServerConfig.json.bak_2026-11-25_memtest_overwrite. autobench now copies json/ini/txt
+instead of linking (f3c3046); the old harnesses are deleted. Checked: the real config's checksum is unchanged across
+the later server runs.
+
+## Next
+
+1. Answer the Windows Firewall prompt (it blocks clicking the client); then rerun G (lean world off caller profile),
+   C x2 (loader filter confidence), D x2.
+2. Client: the ~17% chain 1d83080 -> ... -> 22970e0 -- settle UI vs physics with session G; if it is the world
+   widgets/markers, slowing them harder (or hiding far ones) is the next lean-world saving.
+3. Keep: lean world (+17.7%), mirrors fix, Time Keys fix, the loader filter. Drop: AnimDistance (off), and consider
+   NearUnseenCars/OwnMirrors (noise in the bench) -- harmless, but they earn nothing measurable.
+4. Server: a full Ghidra analysis of the server exe to name 55116f0 / 5443860 / 219df10.
