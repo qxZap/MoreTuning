@@ -168,3 +168,28 @@ The caller profile with lean world **off** (36.5 fps) against session F with it 
   removes -- part of its +17.7%.
 - Next for the chain: what fixed per-frame work walks a query tree in the city (static world, the player's camera/
   vehicle, AI navigation) -- an analysis of the code around 1d37200/1d83080 rather than the whole exe.
+
+## Midday tests (12:01-12:26), city spot, all mods on except Biceps_P (disabled in Mods [Review])
+
+The world ran at ~118-120 fps with 484 cars -- against ~50 fps last night. The one setup difference found:
+**Biceps_P is disabled now** (the user also saw ~120 single-player vs ~40 with all mods). Biceps is the first suspect
+for the pak bisection.
+
+Cvar bench (2 rounds, 25 s windows):
+
+| variable | value | median | the two pairs |
+|---|---|---|---|
+| p.Chaos.AccelerationStructureCacheOverlappingLeaves | 1 | +0.4% | +0%, **-27%** |
+| p.Chaos.Solver.Iterations.Position | 4 | +1.4% | -1%, +1% |
+| mh.aICharacterUseResidentSimulation | 1 | -0.0% | -0%, -2% |
+| mh.aICharacterCountScale | 0.5 | (does not take: reads 1) | -- |
+
+None helps; the acceleration-structure cache even cost 27% once. Leave all at the game's values.
+
+Async physics (bTickPhysicsAsync=True, as a launch option -- the user's Engine.ini is read-only on purpose):
+**115.4 fps vs 120.3 normal (-4%)**. No gain at this frame rate. (At ~120 fps the main thread is no longer the
+limit, so a CPU-side physics change may only show at the ~40-50 fps of the full-mod setup -- worth one rerun there.)
+
+ZMT Loader real run with a framework that lists no Slide tables: pak indexes read fine (62 candidates in 47.7 ms),
+but loading by path failed (3 of 53 loaded, none a data table) -- under investigation (build 7be56df logs the failed
+paths).
