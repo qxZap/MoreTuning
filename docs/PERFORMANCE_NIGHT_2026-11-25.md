@@ -72,3 +72,41 @@ Ten Ctrl+Delete toggles, 25 s apart, standing in the city:
 ## Memory over 45 min standing still (session A)
 
 Private RAM 12.89 GB at 02:09 -> 13.01 GB at 02:49 (+0.12 GB); objects flat at 578k; handles ~7,800. **No leak.**
+
+## Who fires the client's hot queries (session F, 03:36, MT_PROFILE_FOCUS)
+
+The five nearest callers of the hot functions (these are reliable; the far end of a rebuilt stack is not):
+
+- **~17%** `22970e0 <- 1b172a0 <- 1b59d10 <- 1b59a40 <- 1d37200 <- 1d83080` -- one chain. 1d83080 compares a cached
+  2D float size, copies a 56-byte block (geometry-like) and calls an invalidate-style function when its state enum is
+  3/4/5/8: that reads like **UI layout/paint (Slate/UMG)** more than physics, and the inclusive list is full of
+  Slate/Widget regions (~60%). Not settled: 22970e0 itself is a double-precision 3-axis tree walk.
+- ~2% a second chain (`2062480 -> 2045d10 -> 20ad230/20afb60 -> 22970e0`): probably real gameplay traces.
+
+Session G (the same profile with lean world off) was meant to settle it (if the chain grows with lean world off, it
+is the ~1,500 world widgets/markers lean world slows to 4/s, or cars) -- blocked, see below.
+
+## A dedicated server, idle, nobody on it (session S, 03:39)
+
+Clean server copy (no loader, no plugins, no mods), 10 min idle: heartbeat **60 fps** (its cap), **6.65 GB** RAM.
+Its game thread almost never waits (0.2% of samples in ntdll). Profile (1654 samples):
+
+| self | function (server exe) | what it is |
+|---|---|---|
+| 30.5% | exe+55116f0 | a 7,000-line function taking `(object, double dt)` in the game's own code region, calling 551f480 seven times: most likely **the game's vehicle simulation tick** |
+| 21.3% | exe+5443860 | **vehicle drivetrain update**: a tree of nodes with parent indices; every tick it walks each node to the root to get its depth, sorts by depth, then reflects values child -> parent as `value / ratio^2 + parent` (inertia through a gear ratio), with a clutch-like blend (flag 4) |
+| 6.7% | VCRUNTIME140 | memcpy/memset under the above |
+| 4.1, 4.0, 3.7, 3.0, 2.4% | 5436470, 542f1f0, 5436570, 54607d0, 542f170 | the same code region (vehicle sim helpers) |
+
+**An idle server spends about half of its game thread simulating vehicles nobody is near** -- the ~640 dealer,
+parked and AI vehicles. That is the server-side lead: the client's lean world (parked cars' engine, gearbox and
+wheels off, far cars asleep) done on the server, keyed to the positions of all connected players (a dedicated server
+has no local player, so today's lean world does nothing there). It needs care: the server decides for every
+player, so a saving must never touch a vehicle within reach of any player, and must wake on approach.
+
+## Blocked at 03:50: a Windows Firewall prompt
+
+"Do you want to allow public and private networks to access this app? Motor Town (P3 Games)" -- most likely for the
+server copy session S ran from a new folder (D:\MT\autobench_server, deleted afterwards). It holds the foreground,
+so the client's menu can no longer be clicked. Allow/Cancel is the user's decision; it was left open. The client
+sessions G, C (repeat) and D (repeat) did not run.
