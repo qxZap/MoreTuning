@@ -159,6 +159,10 @@ DOWNLOADS = [
     ("4 Plugins", "MTNet", [], "mt_plugin_MTNet.dll",
      "The in-game panel (Ctrl+F9) for server and console settings.",
      "Plugin Loader.", "Keep it off on a dedicated server."),
+    ("4 Plugins", "ZMT Loader", [], "mt_plugin_ZMTLoader.dll",
+     "Finds the items, parts, vehicles and decals your other mods add outside the DataTable Framework and adds "
+     "them to it when the game starts. Nothing on disk is changed.",
+     "Plugin Loader, DataTable Framework.", ""),
     ("4 Plugins", "Motortown Connect", [], "mt_plugin_MotortownConnect.dll",
      "The network side: direct IP connections.",
      "Plugin Loader.", ""),
