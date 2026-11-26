@@ -296,5 +296,6 @@ At 0.5 s the throttled tick still cost ~5 fps: a tick after a gap does the tuner
 sound refresh) every time, so fewer ticks is what pays. **Shipped at 5 s** (mt_loader c8d4f25, installed): ~+16 fps,
 within ~1.5 fps of the pak off. The car is read from the tuner's `VehicleRef` (filled from GetParentActor every tick, so
 also on a client, where its SetOwner never runs), else its Owner; a car with a PlayerController or PlayerState gets
-its tuner back at full rate on the next pass. Not yet seen in game: that a car you get into gets AusV's flutter /
-nitrous back (an automated ServerEnterVehicle from a probe did not seat the character). Off: `SlowCarMods=0`.
+its tuner back at full rate on the next pass. Checked (carmods_probe, 02:52): the player controller took a parked
+Golima_Semi -- its tuner went from 5 s back to its own 0.05 s within 5 s. (ServerEnterVehicle from a plugin did not
+seat the character; Possess did.) Not heard in game yet: AusV's flutter / nitrous on a car you drive. Off: `SlowCarMods=0`.
