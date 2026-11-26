@@ -260,3 +260,41 @@ check before the runs.)
 - Every run today was game-thread bound (one thread 97-98%, GPU 34-42% with the map on and off): lower resolution or
   FSR would not raise the frame rate, and thinner foliage (render-side instances) likely would not either. The real
   options for the map: keep it at ~60 fps, or trim actor-level content near where people drive. Stopped here.
+
+### The rest of the paks, split (2026-11-26, 23:55-01:25)
+
+Same method, everything on (new Sea, Arini B), one group off at a time, two rounds:
+
+| off | round 1 | round 2 |
+|---|---|---|
+| nothing (start / end) | 58.3 / 58.0 | 59.1 / 59.8 |
+| **AusV_Tuning_3_P** | **75.6** | **76.3** |
+| z~Firebird_WS6_2_P | 59.7 | 58.4 |
+| ProxyTech (5 paks) | 59.4 | 59.8 |
+| MoreTuning family (6) | 58.3 | 58.0 |
+| Teh's sound pack | 59.4 | 59.3 |
+| small qx paks (7) | 58.9 | 59.6 |
+
+**AusV Tuning alone costs ~17 fps (59 -> 76, +29%)**; nothing else in the rest is beyond noise. Why: it puts a
+`BP_AusV_RoadTurboTuner_C` (child of `BP_Firebird_ECUTuner_C`, 296 Blueprint functions) on every car in the world --
+362 in the census, all ticking every frame. Its `ReceiveTick` has no early-out: per car, per frame it runs
+GetParentActor/SetOwner, ABIdentifyCar, FBTSRefresh, GetPlayerController, WTFrame, ARFrame, E29Pulse, NPLocalShop,
+FBF07Pulse, NZFrame, TYGuideShop. Far logic never slowed them (they were not in its slowed classes).
+Fix tried: Performance `[Performance] SlowCarMods` (default 1) -- those actors tick twice a second on any car without a
+PlayerController or PlayerState (parked and AI cars); a player's own and remote players' cars keep every frame.
+
+A/B, same sitting, two rounds each (all mods on, Arini B, new Sea):
+
+| | round 1 | round 2 | mean |
+|---|---|---|---|
+| Performance as installed | 59.0 | 59.4 | 59.2 |
+| SlowCarMods, 0.5 s | 70.1 / 70.8 | 69.9 / 70.2 | 70.5 |
+| **SlowCarMods, 5 s** | 74.9 | 75.3 | **75.1** |
+| AusV pak off (ceiling) | 75.9 / 76.3 | 76.8 / 77.1 | 76.7 |
+
+At 0.5 s the throttled tick still cost ~5 fps: a tick after a gap does the tuner's time-gated work (shop refresh, turbo
+sound refresh) every time, so fewer ticks is what pays. **Shipped at 5 s** (mt_loader c8d4f25, installed): ~+16 fps,
+within ~1.5 fps of the pak off. The car is read from the tuner's `VehicleRef` (filled from GetParentActor every tick, so
+also on a client, where its SetOwner never runs), else its Owner; a car with a PlayerController or PlayerState gets
+its tuner back at full rate on the next pass. Not yet seen in game: that a car you get into gets AusV's flutter /
+nitrous back (an automated ServerEnterVehicle from a probe did not seat the character). Off: `SlowCarMods=0`.
