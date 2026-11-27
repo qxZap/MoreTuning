@@ -139,7 +139,7 @@ DOWNLOADS = [
      "A search field on the garage part list, the decal picker and the vendor list.",
      "Plugin Loader.", ""),
     ("4 Plugins", "Company Size Unlimited", [], "mt_plugin_CompanySizeUnlimited.dll",
-     "More company vehicles.",
+     "Up to 100 company vehicles, a flat 50,000 a vehicle slot.",
      "Plugin Loader.", ""),
     ("4 Plugins", "Vehicle Parker", [], "mt_plugin_VehicleParker.dll",
      "Ctrl+F10: every vehicle you own goes back to your list (campers stay).",
