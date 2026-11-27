@@ -4,11 +4,11 @@ Vanilla's FX data asset gives Dirt, Grass and Sand the dirt dust (P_WheelGroundE
 Snow nothing at all. This writes
   /Game/SmokeFactory/P_WheelGroundEffect_Snow   the dirt effect tinted snow white
   /Game/DataAsset/FX                            vanilla + Snow -> that effect
-into qxZap_A_SmokeFactory_P, from the current vanilla export. Rerun after a game update: FX is a whole vanilla asset,
+into qxZap_SmokeFactory_P, from the current vanilla export. Rerun after a game update: FX is a whole vanilla asset,
 and a stale copy would undo the update's changes to it.
 
-The pak sorts before qxZap_Arini_P on purpose (case-insensitive, '_' < 'r'): Arini's pak ships its own FX with its
-own snow spray, and on Arini's map that one wins.
+The pak sorts after qxZap_Arini_P on purpose (case-insensitive, 's' > 'a'): Arini's pak ships its own FX with its
+own snow spray, a continuous tyre-smoke emitter; ours (the dirt cloud, white) wins so snow dust matches dirt.
 
     python run.py          build
     python run.py demo     self-check of the edits on the vanilla JSON, writes nothing
@@ -20,7 +20,7 @@ USMAP = "MotorTown20261113"
 VANILLA = r"D:\MT\Output\Exports\MotorTown\Content"
 HERE = os.path.dirname(os.path.abspath(__file__))
 WORK = os.path.join(HERE, "work")
-OUT = os.path.join(os.path.dirname(HERE), "qxZap_A_SmokeFactory_P", "MotorTown", "Content")
+OUT = os.path.join(os.path.dirname(HERE), "qxZap_SmokeFactory_P", "MotorTown", "Content")
 
 DIRT_PKG, DIRT = "/Game/Cars/Particles/P_WheelGroundEffect_Dirt", "P_WheelGroundEffect_Dirt"
 SNOW_PKG, SNOW = "/Game/SmokeFactory/P_WheelGroundEffect_Snow", "P_WheelGroundEffect_Snow"
