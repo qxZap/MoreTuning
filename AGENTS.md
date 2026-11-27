@@ -99,6 +99,10 @@ Consequences:
    (since 2026-11-19): its copy carried Arini's world map to players without the Arini Map, whose roads then sat
    shifted on the map view. Arini's own pak ships it (its bounds + the Decals redirect); rebuild that one with Arini.
 3. `Rebase/reserialize.py` for anything whose class layout shifted (its diff names the classes).
+4. `python SmokeFactory/run.py`, then repack `qxZap_A_SmokeFactory_P`: it ships a whole vanilla `DataAsset/FX` (plus a
+   Snow wheel effect, 2026-11-27), which must not go stale either. It sorts before `qxZap_Arini_P` on purpose: Arini's
+   pak ships its own `FX` with its own snow spray, and that one wins on Arini's map. The plugin's `[Dust]` scales the
+   dust cloud of whichever of the three is loaded.
 
 Engine sounds in game follow `FlatEngines/game_audio.py`, measured with the SoundProbe plugin: pitch clamped 0.5-2,
 the exhaust layer at `IdleExhaustRatio` (default 0.2) with the throttle shut, adjacent steps blended on a log-rpm
