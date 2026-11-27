@@ -107,6 +107,10 @@ DOWNLOADS = [
      "Cargo pays by straight-line distance, real weight and size, and fragility.",
      "Plugin Loader.",
      "On a dedicated server it must be installed on the server too: the server pays."),
+    ("3 Bundles", "Smoke Factory", ["qxZap_SmokeFactory_P.pak"], "mt_plugin_SmokeFactory.dll",
+     "Longer-lasting, bigger, rising tyre smoke, and thick dust that hangs in the air off dirt "
+     "and snow. The pak gives snow its dust.",
+     "Plugin Loader.", "Arini Map: its snow gets this dust too."),
 
     # ---- plugins: one dll each; the loader is its own download ----
     ("4 Plugins", "Sea (boats and swimming)", [], "mt_plugin_Sea.dll",
@@ -133,9 +137,6 @@ DOWNLOADS = [
      "Plugin Loader.", ""),
     ("4 Plugins", "Search Box", [], "mt_plugin_SearchBox.dll",
      "A search field on the garage part list, the decal picker and the vendor list.",
-     "Plugin Loader.", ""),
-    ("4 Plugins", "Smoke Factory", [], "mt_plugin_SmokeFactory.dll",
-     "Longer-lasting, bigger, rising tyre smoke.",
      "Plugin Loader.", ""),
     ("4 Plugins", "Company Size Unlimited", [], "mt_plugin_CompanySizeUnlimited.dll",
      "More company vehicles.",
