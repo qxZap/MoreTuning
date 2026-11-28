@@ -141,3 +141,72 @@ City save, all of the above installed: mean 89.4 fps over 119 windows, lowest wi
 sys_ab probe: MTDeliverySystem and MTAIVehicleSpawnSystem (0.18-0.23 and 0.14 ms a frame in tick_cost) at a 0.1 s
 tick interval vs every frame, 40 s phases, four pairs: 83.6 / 81.3 / 88.1 / 88.6 vs 88.8 / 79.4 / 83.2 / 86.0
 (mean +1.1 fps, both directions). Noise; not used.
+
+## The minimap draws every road on the map, every frame -- now only the ones in view (+7.5%)
+
+The list the navigation paint walks first is **MotorTownGameState.Roads (+0x4b0): 632 MotorTownRoad**. For each, its
+spline's point count (exe+3c37530), then every segment evaluated and tested (exe+59ad400 -> exe+3cc2dc0 spline point
+reads, ~2.7% of the game thread). The minimap shows ~200 m (scale 0.024, 480 x 480 px) of a 20 km map.
+
+`Performance` now routes that count call through a stub (`perf_navcull.hpp`, pattern-found, commit 2cc2a54): a road
+whose own `SplineBounds` (an FBox, world space) is wholly outside the view rectangle the paint itself tests against
+(origin widget+0x4a0, size caller rbp+0x50 / scale caller rsp+0x68), widened 21% (a minimap turning with the car)
+and 20 m + MapDrawWidth, gets 0 points -- the engine's own path for an empty road.
+
+- nav_cull probe: **606 of 623 roads skipped a frame**, 0 faults; the minimap identical in screenshots (roads, the
+  blue route, icons); in-session A/B +2.8% and +4.3%.
+- Performance A/B, a session each: **MinimapRoadCull=1 90.1 / 90.3 fps, =0 83.3 / 84.7.** Log: ~3.37 M roads asked
+  a minute, ~3.26 M skipped, 0 faults. Default on ([Performance] MinimapRoadCull).
+
+## Moving work off the game thread: the engine's own switches (the user's idea, 21:45-)
+
+The game thread is at 100% while other cores idle, but most of what runs on it (Blueprints, actor logic, Slate) is
+game-thread-only in Unreal. What can move is what the engine already knows how to run elsewhere. The switches this
+build has (exe strings), benched one at a time (21:47-21:58):
+
+| variable | was | median | each |
+|---|---|---|---|
+| tick.AllowBatchedTicks 1 | 0 | +6.2% | -0, +6 |
+| tick.DoAsyncEndOfFrameTasks 1 | 0 | -0.7% | -1, -1 |
+| tick.AllowAsyncComponentTicks 1 | 1 (on already) | -- | |
+| a.ParallelAnimUpdate 1 | 1 (on already) | -- | |
+| a.ParallelAnimEvaluation 1 | 1 (on already) | -- | |
+| a.ForceParallelAnimUpdate 1 | 0 | +3.6% | +4, +1 |
+| p.AsyncCharacterMovement 1 | 0 | +1.1% | +1, +0 |
+
+A session each with tick.AllowBatchedTicks + a.ForceParallelAnimUpdate (StartCvars): on 93.5 / 91.2 vs off 91.5 /
+90.0 (+1.7%, both pairs the same way). Two more pairs and a 20-min soak with them on follow.
+
+Two more pairs (22:23-22:46): on 92.4 / 94.8 vs off 87.9 / 91.8. **All four pairs +2.0 / +1.2 / +4.5 / +3.0 fps
+(~+3%).** 20-min soak with both on (22:49-23:09): **98.3 fps mean**, lowest window 89.5, no crash. Now default in
+Performance as `[Performance] EngineParallel=1` (both set 5 s into a world; not on a dedicated server; commit b6a3015).
+Check at 23:13: "engine parallel: tick.AllowBatchedTicks 1, a.ForceParallelAnimUpdate 1", 92.4 fps.
+
+## The minimap's node walk, again, with the roads culled (23:24-23:47): +3%, now on
+
+With the road cull and EngineParallel on, the paint's own loop (the 36,317-node walk) is 2.0% self, the largest part
+of what is left of it. The skip from 19:00 again, as `[Performance] MinimapNodeSkip` (perf_navskip.hpp): a session
+each, **98.9 / 98.1 vs 96.4 / 94.8 fps**. The test save has an active job, its blue route on the minimap, and no node
+flagged -- the route is not drawn by this walk. Default on (commit 0ee9297).
+
+## Lean World's marker / widget slowing, re-tested -- and an order bias in the session A/Bs (23:48-00:59)
+
+| setting | sessions (first, second of each pair) | fps |
+|---|---|---|
+| SlowMarkers 1 then 0 | 96.1 / 100.0, 95.0 / 98.3 | "+3.6%" |
+| SlowMarkers 0 then 1 | 96.2 / 96.9, 92.7 / 96.1 | "-2%" |
+| SlowWidgets 1 then 0 | 99.4 / 99.0, 99.7 / 97.8 | -1.2% |
+
+All four marker pairs: +3.9, +3.3, -0.7, -3.4 -- noise; markers stay slowed, widgets too. **The second session of a
+pair tends to run faster whatever it is** (a warm file cache, the OS). Every session A/B before this ran "off" first,
+"on" second, so EngineParallel's and MinimapNodeSkip's +3% each are rechecked in reverse order. The road cull does
+not rest on that alone: its in-session probe alternated 40 s phases within one session (+2.8%, +4.3%).
+
+Reverse order, "on" first (the slower slot), 00:59-01:46:
+
+| setting | on / off | on / off |
+|---|---|---|
+| EngineParallel | 94.6 / 91.7 | 94.8 / 92.9 |
+| MinimapNodeSkip | 95.6 / 91.3 | 95.8 / 92.8 |
+
+Both hold in either order (+2-4% each). They stay on.
