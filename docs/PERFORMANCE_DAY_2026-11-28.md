@@ -346,3 +346,14 @@ user's `Logging=1`:
 ~0.02% of the time; what they remove is the stutter), no plugin job
 over 8 ms after loading, worst 10-s frame 39-44 ms (the game's own; the hitch profiler at 40 ms caught nothing).
 Installed; previous dlls kept as *.bak_2026-11-29_precensus / *.bak_2026-11-29_prectx.
+
+## 11-29 20:20-20:47 -- the pauses on entering a world
+
+- **Capitalist Economy, 0.35-0.72 s** (mt_loader 23e3665): its first world pass ran `findCvars` -- a byte scan of the
+  whole exe image for the 24 variables' registration sites -- on the game thread. Now on the plugin's own thread once
+  the engine is up (applying waits for it). City run: 18.6 ms; "23 of 23 took".
+- **CB Radio, ~0.24 s** (4646cf8): not the lookups. Caching its ~12 UFunction lookups and doing them on its own
+  thread (find_object walks every object comparing name strings, tens of ms each; panel open/close repeated ~5 of
+  them every time) did not move it: the cost is creating the leaderboard widget and its web browser. Left.
+- **Sea**: Arini2's build 1de67f24 spreads its post-load passes: 2 entries over 8 ms after load instead of ~20.
+- Still on entering a world: Performance ~45 ms once (its start), RearCam/Coordinates 10-20 ms in the menu.
