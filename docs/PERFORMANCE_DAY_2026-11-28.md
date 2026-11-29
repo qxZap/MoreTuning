@@ -286,3 +286,11 @@ sampler's ~1.5% does not show as frames. Removed again (code not kept); the inst
 716 ten-second windows, mean 95.9 fps (first half hour 91-101, then 98-105), no crash, no hitch report. Private
 memory 13.0 GB at 1 min, 13.1-13.3 GB from 10 min to the end (no growth: no leak in a session that long). The working
 set fell from 7.8 to 2.3 GB after ~40 min: Windows trimming the backgrounded window, not the game freeing anything.
+
+## 11-29 13:43-13:59 -- the minimap's per-icon update at half rate, in-session A/B
+
+minitick_ab.cpp: a stub at the minimap update (exe+5986080, its return value unused by both callers) that, while
+"half" is on, returns at once every other call; switched every 40 s, 10 pairs, ABBA. half 100.0 / full 98.2 mean
+(+1.8%); pair differences +5.0 +1.3 +3.2 +1.6 +2.2 -0.8 -1.9 +3.1 +3.6 +1.1, eight of ten positive, the first pair
+carrying the warm-up. Matches the sampler (2.7% inclusive, halved). Real but small, and the icons would move at
+~50 Hz: not shipped, left for the user to judge by eye.
