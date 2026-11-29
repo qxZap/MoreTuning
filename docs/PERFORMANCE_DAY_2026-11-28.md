@@ -342,6 +342,7 @@ user's `Logging=1`:
   rescanned all objects. Now a player controller, which lives as long as the world.
 - Load-only (left): Capitalist Economy 340-700 ms and CB Radio ~200 ms (its web overlay) in the first seconds of a
   world; Arini2's Sea ~20-27 ms once a second for ~20 s after loading; Coordinates' PC search 12-24 ms in the menu.
-20-min city soak with both fixes (mt_loader 6e0aa0f): **101.1 fps** (earlier 20-min soaks 98.3 / 98.8), no plugin job
+20-min city soak with both fixes (mt_loader 6e0aa0f): **101.1 fps** (earlier 20-min soaks 98.3 / 98.8 -- session spread, not these fixes: a 60 ms frame every 5 min is
+~0.02% of the time; what they remove is the stutter), no plugin job
 over 8 ms after loading, worst 10-s frame 39-44 ms (the game's own; the hitch profiler at 40 ms caught nothing).
 Installed; previous dlls kept as *.bak_2026-11-29_precensus / *.bak_2026-11-29_prectx.
