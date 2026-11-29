@@ -300,3 +300,33 @@ carrying the warm-up. Matches the sampler (2.7% inclusive, halved). Real but sma
 Performance `[Performance] MinimapHalfRate` (perf_minitick.hpp, mt_loader 66db3bc), default on, 0 turns it off. Installed
 (previous dll kept as mt_plugin_Performance.dll.bak_2026-11-29_preminihalf); a city run logs "minimap half rate: on
 (exe+5986080)" next to the road cull and node skip, no fault, 93-105 fps once settled.
+
+## 11-29 18:05-19:00 -- where the frame goes now (~95 fps in the city)
+
+- **Ticks by class** (tick_cost, 4 windows): actors 3.1 ms/frame over ~1,515 calls, components 1.0 ms over ~1,190.
+  Top: MotorTownPlayerControllerBP_C 0.40 ms (the player's own controller, one call), MTDeliverySystem 0.22,
+  MTAIVehicleSpawnSystem 0.14, AC_Roamer_C 0.11, AusV turbo tuner 0.08 (already slowed); wheels 0.23 (moving cars:
+  parked ones are not touched by rule), character movement 0.14, engines 0.10. All game logic, none dominant.
+- **The player controller's tick** (pc_probe.cpp: the actor ExecuteTick slot wrapped to flag that one call, the game
+  thread sampled): 4.0% of samples, 409 us a call. ~20% of it is Steam (steamclient64 / tier0, the game's own calls
+  from its controller code, every frame). Nothing of ours.
+- **The UI**: the widget paint root (exe+1d82310) is ~9% of the game thread; about half of that is minimap code
+  (navigation paint 597f540 ~1.6%, the per-icon update 5986080 ~1.3% -- called from paint -- and MapBaseWidget's own
+  draws 5984xxx/599xxxx ~1.5%). The minimap's UMG vtable natives are 0.3% (mm_probe.cpp): its cost runs through
+  Slate's own paint of its children.
+- **Icons do stay collapsed** (icon_vis_probe.cpp: 2,071 WB_Icon_Base_C collapsed, still collapsed after 0.1 / 1 /
+  5 s; 2,021 are normally SelfHitTestInvisible), so ICONAB's "noise" was a real answer: the icon widgets are not it.
+- **The loader inside paint**: every ProcessEvent during paint goes through the loader's hook (version.dll+f440), which
+  drains the plugins' queued game-thread work there; Performance's leanPass (every 250 ms) and its tick are ~0.3% each,
+  Sea's work ~0.2%. The loader's fast path itself is one bit test.
+- The game build logs nothing (no MotorTown.log in shipping), so `mh.debugMapIcons` prints nowhere.
+
+Every remaining lead is <= ~1.5%: below what an A/B resolves. Probes kept in mt_loader/plugins (pc_probe, mm_probe,
+icon_vis_probe, under_probe: the last samples what runs under any exe function named in D:/MT/under.txt).
+
+## 11-29 18:57-19:08 -- map tour on the shipped dll (MinimapHalfRate on)
+
+Same 8 spots as the morning's tour (tour_probe.cpp), 75 s each, first 20 s after a jump left out: 110 / 122 / 120 /
+114 / 108 / 117 / 96 / 117 fps (Ranch warehouse, construction site N, liquid supplier S, fish restaurant, corn farm,
+housing site, liquid supplier W, company depot). Whole run 110.2 vs 111.0 this morning: same within noise, no crash, no
+fault logged, the save untouched.
