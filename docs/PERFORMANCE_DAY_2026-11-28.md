@@ -357,3 +357,14 @@ Installed; previous dlls kept as *.bak_2026-11-29_precensus / *.bak_2026-11-29_p
   them every time) did not move it: the cost is creating the leaderboard widget and its web browser. Left.
 - **Sea**: Arini2's build 1de67f24 spreads its post-load passes: 2 entries over 8 ms after load instead of ~20.
 - Still on entering a world: Performance ~45 ms once (its start), RearCam/Coordinates 10-20 ms in the menu.
+
+## 11-29 20:48-22:50 -- two-hour soak with all of today's fixes (city save)
+
+Installed: MinimapHalfRate, Performance census/symbols off by default, RearCam's PlayerController context, Capitalist's
+cvar scan on its own thread, CB Radio's lookup cache, Arini2's Sea 1de67f24. 716 windows, mean 96.1 fps (the 11:40
+soak on the morning's dlls: 95.9 -- same, as expected: today's fixes remove stutter, not average cost). No crash.
+Private memory 13.2-13.3 GB from 2 min to the end, no growth; the working set fell 8.0 -> 2.4 GB (Windows trimming
+the background window). Slow game-thread work after the world loaded: the known world-entry list (CB Radio 191 ms,
+Performance 45, Sea 23 x2, Capitalist 18, RearCam/Coordinates 10-20), then one entry in two hours (Performance
+8.3 ms at 21:54), then RearCam/Coordinates 33-40 ms at quit. 2 windows had a frame over 100 ms (6 frames in all).
+Save byte-identical afterwards.
