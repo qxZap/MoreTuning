@@ -280,3 +280,9 @@ sampler's ~1.5% does not show as frames. Removed again (code not kept); the inst
 - **Seat check, in-session A/B** (seat_ab.cpp: the perf_seats.hpp stub switched on/off on the game thread every 40 s,
   10 pairs, ABBA order): off 99.8 / on 98.9 mean, pair differences -2.9..+1.6 around zero. Confirmed nothing; the
   stub stays a probe only.
+
+## 11-29 11:40-13:42 -- two-hour soak (the installed 11-28 Performance dll, city save)
+
+716 ten-second windows, mean 95.9 fps (first half hour 91-101, then 98-105), no crash, no hitch report. Private
+memory 13.0 GB at 1 min, 13.1-13.3 GB from 10 min to the end (no growth: no leak in a session that long). The working
+set fell from 7.8 to 2.3 GB after ~40 min: Windows trimming the backgrounded window, not the game freeing anything.
