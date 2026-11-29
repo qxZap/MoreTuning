@@ -263,3 +263,20 @@ array, looking for an occupant, freeing it; the answer only zeroes or advances t
 replaced by a one-pass, no-allocation stub that rejoins the function at the same two exits -- same result by
 construction, pattern-found over the whole loop. ABBA in the city: on 96.6 / 96.9, off 95.8 / 98.7. Noise: the
 sampler's ~1.5% does not show as frames. Removed again (code not kept); the installed Performance dll is the 11-28 one.
+
+## 11-29 10:40-11:40 -- fresh profile, the cooldown list, a map tour, the seat check in-session
+
+- **Fresh sampler at 95 fps (city):** the game thread still at 100%. Top self: ScheduleTickFunctionCooldowns
+  (exe+4445410) 5.7%, the tick DoTask 3%, the minimap's own update (exe+5986080, a virtual of the same class as the
+  navigation paint) 2.7% inclusive, the nav paint 1.5%.
+- **What the cooldown walk walks** (cooldown_probe.cpp: a stub at the scheduler's entry keeps the tick level, a thread
+  walks its list): 3,133 ticks waiting out an interval, ~90 rescheduled a frame, and every insertion merge-walks from
+  the head, so the cost is the list's length (two dependent loads a node). Biggest groups: BP_AusV_RoadTurboTuner_C
+  383, WidgetComponent 364 (0.2 s), MTWorldVehicleDespawnComponent 353 (5 s), MTAICharacter_C 240, our slowed
+  markers ~700 (VehicleSeller/Delivery/Price/Trailer...), dealer/world spawn points 352. All of it is game or mod
+  logic that has to run; no one group is worth more than ~1%, under what an A/B resolves.
+- **Map tour** (tour_probe.cpp: 8 delivery points spread by farthest-point sampling, 75 s each, 3 m above): 103-125
+  fps at every spot once streamed in (85-97 in the first window after a jump). The city (~97) is the heaviest place.
+- **Seat check, in-session A/B** (seat_ab.cpp: the perf_seats.hpp stub switched on/off on the game thread every 40 s,
+  10 pairs, ABBA order): off 99.8 / on 98.9 mean, pair differences -2.9..+1.6 around zero. Confirmed nothing; the
+  stub stays a probe only.
