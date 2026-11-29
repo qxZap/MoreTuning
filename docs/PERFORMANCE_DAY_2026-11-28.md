@@ -239,3 +239,19 @@ mt_plugin.hpp: get<>/rd() in the plugin. Arini2's Sea: spawners, treasure items 
 Dropped as noise: Slate.EnableGlobalInvalidation, tick.AllowConcurrentTickQueue / AllowAsyncTickCleanup /
 DoAsyncEndOfFrameTasks, p.AsyncCharacterMovement, car mods off, markers / despawn timers every frame, the game's
 delivery / traffic managers at 10 Hz. Method: session A/Bs favour the second session; keepers checked both ways.
+
+## The UI after the fixes (03:22-05:18): the minimap is still ~9%, and nothing cheap moves it
+
+- HUD phases (hud probe, 03:25): every group within noise except **W_InGameHUD_C hidden: 118.2 vs ~100 fps**.
+- Inside the HUD (hudkids, 03:44): only **MinimapWidget hidden: 113.7** stands out.
+- Whole minimap hidden / shown, four pairs in one session (MINIAB, 04:46): **+9.0 / +10.4 / +8.4 / +8.6 fps (~+9%,
+  ~0.9 ms)**. The navigation paint itself is now 0.28% of the game thread, so it is the minimap's widgets (~640
+  images, ~350 overlays, 147 background blurs, 147 text labels: its map icons) laid out and drawn every frame.
+- All WB_Icon_Base_C hidden / shown, four pairs (ICONAB): -1.5 / +6.7 / -1.1 / +1.1 -- noise.
+- The minimap in a UMG RetainerBox refreshing every 2nd frame (retain_probe.cpp: the overlay holding it rebuilt in
+  order, slots copied; it looked identical): -5.2 / +6.4 / +1.7 / +0.8 -- noise. Not used.
+- Game cvars for the minimap exist (mh.minimapBaseRange, mh.minimapRoadPolygonMinThickness, mh.mapIconSmoothInterpSpeed
+  ...) but none for its update rate.
+
+Left for the user to decide: the vehicles' per-frame seat check (exe+5af28a0: three passes over the car's seats, each
+allocating and freeing a list, on every car, parked ones too; ~1.5%) -- a patch to the vehicles' own code.
