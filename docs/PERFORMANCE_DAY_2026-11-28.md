@@ -330,3 +330,18 @@ Same 8 spots as the morning's tour (tour_probe.cpp), 75 s each, first 20 s after
 114 / 108 / 117 / 96 / 117 fps (Ranch warehouse, construction site N, liquid supplier S, fish restaurant, corn farm,
 housing site, liquid supplier W, company depot). Whole run 110.2 vs 111.0 this morning: same within noise, no crash, no
 fault logged, the save untouched.
+
+## 11-29 19:10-19:35 -- stutter: our plugins' main-thread scans, fixed
+
+The loader logs every plugin job over 8 ms on the game thread ("slow game-thread work"). In the world, with the
+user's `Logging=1`:
+- **Performance, 53-63 ms every 5 min**: its census (all ~580k objects), meant for these investigations, ran whenever
+  logging was on; plus a 30 ms symbol dump 30 s in. Now `[Performance] AutoCensus=1` / `Symbols=1` (the dump also
+  when symbols.txt is missing); Ctrl+F6 still runs a census.
+- **RearCam, 20-27 ms at random**: its world-context object was "any vehicle", and every time that car streamed out it
+  rescanned all objects. Now a player controller, which lives as long as the world.
+- Load-only (left): Capitalist Economy 340-700 ms and CB Radio ~200 ms (its web overlay) in the first seconds of a
+  world; Arini2's Sea ~20-27 ms once a second for ~20 s after loading; Coordinates' PC search 12-24 ms in the menu.
+20-min city soak with both fixes (mt_loader 6e0aa0f): **101.1 fps** (earlier 20-min soaks 98.3 / 98.8), no plugin job
+over 8 ms after loading, worst 10-s frame 39-44 ms (the game's own; the hitch profiler at 40 ms caught nothing).
+Installed; previous dlls kept as *.bak_2026-11-29_precensus / *.bak_2026-11-29_prectx.
