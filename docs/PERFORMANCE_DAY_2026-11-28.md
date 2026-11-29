@@ -294,3 +294,9 @@ minitick_ab.cpp: a stub at the minimap update (exe+5986080, its return value unu
 (+1.8%); pair differences +5.0 +1.3 +3.2 +1.6 +2.2 -0.8 -1.9 +3.1 +3.6 +1.1, eight of ten positive, the first pair
 carrying the warm-up. Matches the sampler (2.7% inclusive, halved). Real but small, and the icons would move at
 ~50 Hz: not shipped, left for the user to judge by eye.
+
+## 11-29 17:40 -- MinimapHalfRate shipped (the user: "definitely ship it")
+
+Performance `[Performance] MinimapHalfRate` (perf_minitick.hpp, mt_loader 66db3bc), default on, 0 turns it off. Installed
+(previous dll kept as mt_plugin_Performance.dll.bak_2026-11-29_preminihalf); a city run logs "minimap half rate: on
+(exe+5986080)" next to the road cull and node skip, no fault, 93-105 fps once settled.
