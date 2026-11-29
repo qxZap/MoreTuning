@@ -255,3 +255,11 @@ delivery / traffic managers at 10 Hz. Method: session A/Bs favour the second ses
 
 Left for the user to decide: the vehicles' per-frame seat check (exe+5af28a0: three passes over the car's seats, each
 allocating and freeing a list, on every car, parked ones too; ~1.5%) -- a patch to the vehicles' own code.
+
+## 11-29 10:00 -- the vehicle seat check, tried and dropped
+
+exe+5af28a0 (every car, every frame: three passes over its seats for kinds 1, 5, 4, each copying them into a heap
+array, looking for an occupant, freeing it; the answer only zeroes or advances the car's idle timer +0x3094) was
+replaced by a one-pass, no-allocation stub that rejoins the function at the same two exits -- same result by
+construction, pattern-found over the whole loop. ABBA in the city: on 96.6 / 96.9, off 95.8 / 98.7. Noise: the
+sampler's ~1.5% does not show as frames. Removed again (code not kept); the installed Performance dll is the 11-28 one.
