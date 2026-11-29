@@ -210,3 +210,32 @@ Reverse order, "on" first (the slower slot), 00:59-01:46:
 | MinimapNodeSkip | 95.6 / 91.3 | 95.8 / 92.8 |
 
 Both hold in either order (+2-4% each). They stay on.
+
+## Final soak and a sea spot (02:20-02:54)
+
+20-min soak with everything on (road cull, node skip, EngineParallel): **98.8 fps mean**, lowest window 89.3, worst
+frame 76 ms, none over 100 ms, no crash. A test helper (tp_probe.cpp, loaded beside a probe; the harness runs on a save
+copy) put the character at the sea surface by the coast (POI shallow_tools): under the sampler 83-91 fps there vs
+88-91 in the city, and no path more than 0.2 points heavier than in the city -- nothing sea-specific left.
+
+## What Arini's map still costs (02:54-03:17)
+
+ABBA: on 94.1, off 95.5, off 103.2, on 95.6 fps. The first "off" session reads like "on" (the same unexplained
+set_off miss as 11-28 night, mm_off), so the map costs ~5-8% now, against 58 vs 80 fps (+38%) on 11-28 night: the
+treasure spawners and items, and the minimap's road drawing, were most of it.
+
+## Summary of the day
+
+| | fps in the city (all mods, Arini's map) |
+|---|---|
+| 11-27 night | 58-62 |
+| 11-28 16:30 (after the spawner tick-off) | 74-77 |
+| treasure items' second tick off (Arini2) + get<> in the plugin | 82-84 |
+| minimap road cull | ~90 |
+| EngineParallel + minimap node skip | 95-99 (soaks 98.3 / 98.8) |
+
+Kept (all in Performance, each with an ini switch, default on): MinimapRoadCull, MinimapNodeSkip, EngineParallel; in
+mt_plugin.hpp: get<>/rd() in the plugin. Arini2's Sea: spawners, treasure items (both ticks), owner_share's object walk.
+Dropped as noise: Slate.EnableGlobalInvalidation, tick.AllowConcurrentTickQueue / AllowAsyncTickCleanup /
+DoAsyncEndOfFrameTasks, p.AsyncCharacterMovement, car mods off, markers / despawn timers every frame, the game's
+delivery / traffic managers at 10 Hz. Method: session A/Bs favour the second session; keepers checked both ways.
