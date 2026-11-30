@@ -368,3 +368,24 @@ the background window). Slow game-thread work after the world loaded: the known 
 Performance 45, Sea 23 x2, Capitalist 18, RearCam/Coordinates 10-20), then one entry in two hours (Performance
 8.3 ms at 21:54), then RearCam/Coordinates 33-40 ms at quit. 2 windows had a frame over 100 ms (6 frames in all).
 Save byte-identical afterwards.
+
+## 11-30 00:38-02:02 -- on the move: the drive probe
+
+Every soak so far stood still in the city. drive_probe.cpp (mt_loader) moves the player's pawn along the map's own road
+splines (633 MotorTownRoad splines, 400 km) at ~80 km/h, 1.5 m above the road, 30 times a second, for 15 min, after a
+2-min stand. World streaming, LODs, traffic and the HUD see a player on the move; only the player's own physics is
+skipped. Moving is *faster* than standing: 102.0 / 101.1 / 103.7 fps driving against 95.9 / 95.0 / 94.6 standing (the
+city start is the heaviest spot; the route leaves it). Worst frames while moving: median 30-38 ms.
+
+**A 2.3 s freeze, found and fixed (Sea).** Both drives on Sea 1de67f24 froze for 2.3 s once, the first time the camera came
+within 10 m of the sea level (the coast road near -75000 162000). Performance's hitch profile put the game thread in
+mt_plugin_Sea +78e10 / +4e160; a /MAP build of the same source named them boats::waterFeed / boats::onCameraUpdate:
+waterFeed's one-shot block made ~220 api->name_index calls (~11 ms each, the FName pool walk) on the game thread. The
+loader's "slow game-thread work" line did not catch it (it runs in a camera hook, not queued work). Told Arini2, who
+moved the lookups to Sea's scan thread (Sea 91223df4, also the sub dash face() and NetDrop); the confirming drive came
+within 3 m of the sea level with no frame over 100 ms (worst 96 ms).
+
+**Left:** one 300 ms frame (3 frames over 100 ms in 10 s) in one of three drives: the game's own tick waiting inside
+steamclient64 (a Steam call blocking on a lock), no plugin on the stack. Rare, not ours. An in-car variant (DRIVE_CAR)
+could not seat the player: ServerEnterVehicle called through ProcessEvent did nothing, with or without bSteal, even
+for the save's own car 6 m away -- so the driven-car plugins on the move are still unmeasured.
