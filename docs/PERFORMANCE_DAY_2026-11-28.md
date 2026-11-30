@@ -389,3 +389,14 @@ within 3 m of the sea level with no frame over 100 ms (worst 96 ms).
 steamclient64 (a Steam call blocking on a lock), no plugin on the stack. Rare, not ours. An in-car variant (DRIVE_CAR)
 could not seat the player: ServerEnterVehicle called through ProcessEvent did nothing, with or without bSteal, even
 for the save's own car 6 m away -- so the driven-car plugins on the move are still unmeasured.
+
+## 11-30 02:06-04:04 -- two hours on the move, everything installed
+
+The drive probe for 115 min (DRIVE_MIN=115) on Sea 91223df4 and the rest of 11-29's set: 147.4 km over 199 roads (84
+jumps to the next unvisited road end). 685 windows driving, mean **98.4 fps** (min 68.8), worst frame median 30 ms;
+standing at the start 95.5. Private memory rose 12.6 -> 14.0 GB in the first 15 min (streaming in the roads) and then
+held at 13.7-14.2 GB for the remaining 1 h 45, no growth; the working set fell 7.5 -> 3.7 GB (trimmed in the
+background). 15 windows had a frame over 50 ms, 4 over 100 ms (107, 115, 106, 110 ms). Their hitch profiles show the
+same engine path every time, and in the 3 stacks read in full no plugin appears: 56-78% of the samples are the game
+thread waiting (KERNELBASE WaitForSingleObject under exe+17c9d6d, called from +321c203), the shape of a streaming or
+render-thread sync on a long drive. Not ours. No Sea freeze, no crash, save byte-identical afterwards.
