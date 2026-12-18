@@ -1,0 +1,26 @@
+{
+  "dealerships": {
+    "RascalHeavyHaul": [
+      {
+        "vehicle_path": "/Game/Cars/Models/Dumpo/Titan10x10/Titan10x10",
+        "vehicle_key": "RascalHH_Titan10x10_Wrecker",
+        "X": 104399.8,
+        "Y": -181248.4,
+        "Z": -21734.252,
+        "Pitch": 0.0,
+        "Yaw": -51.796057,
+        "Roll": 0.0
+      },
+      {
+        "vehicle_path": "/Game/Cars/Models/Dumpo/Titan10x10/Titan10x10",
+        "vehicle_key": "RascalHH_Titan10x10_Fire",
+        "X": 110831.2,
+        "Y": -183490.2,
+        "Z": -21734.252,
+        "Pitch": 0.0,
+        "Yaw": -140.0,
+        "Roll": 0.0
+      }
+    ]
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "dealerships": {
+    "RascalHeavyHaul": [
+      {
+        "vehicle_path": "/Game/Cars/Models/Dumpo/Jeep/JeepDolly",
+        "vehicle_key": "RascalHH_JeepDolly",
+        "X": 179937.4,
+        "Y": 80623.1,
+        "Z": -21495.0,
+        "Pitch": 0.0,
+        "Yaw": 140.000001,
+        "Roll": 0.0
+      },
+      {
+        "vehicle_path": "/Game/Cars/Models/Dumpo/LongHaul/LongHaulDolly",
+        "vehicle_key": "RascalHH_LongHaulDolly",
+        "X": 179702.5,
+        "Y": 80343.1,
+        "Z": -21495.0,
+        "Pitch": 0.0,
+        "Yaw": 140.000001,
+        "Roll": 0.0
+      }
+    ]
+  }
+}

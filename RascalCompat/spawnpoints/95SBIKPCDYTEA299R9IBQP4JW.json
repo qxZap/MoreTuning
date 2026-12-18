@@ -1,0 +1,16 @@
+{
+  "dealerships": {
+    "RascalHeavyHaul": [
+      {
+        "vehicle_path": "/Game/Cars/Models/Dumpo/Dumpo",
+        "vehicle_key": "RascalHH_Dumpo",
+        "X": 175693.43,
+        "Y": 77976.96,
+        "Z": -21495.0,
+        "Pitch": 0.0,
+        "Yaw": 140.000001,
+        "Roll": 0.0
+      }
+    ]
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "dealerships": {
+    "RascalHeavyHaul": [
+      {
+        "vehicle_path": "/Game/Cars/Models/Dumpo/Atlas8x4/Atlas8x4",
+        "vehicle_key": "RascalHH_Atlas8x4",
+        "X": -382057.6,
+        "Y": 103177.2,
+        "Z": -21968.495,
+        "Pitch": 0.0,
+        "Yaw": 160.000007,
+        "Roll": 0.0
+      },
+      {
+        "vehicle_path": "/Game/Cars/Models/Dumpo/Titan10x10/Titan10x10",
+        "vehicle_key": "RascalHH_Titan10x10",
+        "X": -381890.3,
+        "Y": 103550.9,
+        "Z": -21968.495,
+        "Pitch": 0.0,
+        "Yaw": 160.000007,
+        "Roll": 0.0
+      }
+    ]
+  }
+}
