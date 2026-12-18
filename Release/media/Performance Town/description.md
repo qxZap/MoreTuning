@@ -24,12 +24,12 @@ Motor Town does a lot of work every frame for things you can't see or that don't
 
 **Keeps your frame rate up by itself**
 - It aims for your monitor's refresh rate, at most 144 fps, and never above the game's own frame limit.
-- Below that it first lowers the render resolution a little at a time, and the game sharpens the picture back up so you barely notice. Only if that isn't enough does it lower shadow quality, view distance, grass and fog.
+- Below that it first lowers the render resolution a little at a time, and the game sharpens the picture back up so you barely notice. Only if that isn't enough does it lower view distance, grass and fog. It never touches shadows.
 - A step that doesn't bring frames is undone and not tried again. If your PC is held back by the processor rather than the graphics card, almost nothing changes.
 - When the frame rate holds again, it raises everything back. If your PC already reaches your refresh rate, you won't see any change.
 
 **Lighter lighting**
-- Motor Town uses its most expensive lighting (Lumen and virtual shadows) even on Low settings. While the plugin is on, it uses the cheaper screen-space lighting and reflections and regular shadows instead. Motor Town's flat-colour look loses very little from this.
+- Motor Town uses its most expensive lighting (Lumen) even on Low settings. While the plugin is on, it uses the cheaper screen-space lighting and reflections instead. Shadows stay as the game draws them. Motor Town's flat-colour look loses very little from this.
 
 ### Compare it yourself
 
