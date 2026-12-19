@@ -2,7 +2,7 @@
 
 ## Short description
 
-See and tune what sits behind your wheels: brake discs, calipers, coilovers, arms and drive shafts that move with the suspension, paintable, set per axle, with big brake kits to fit.
+See and tune what sits behind your wheels: brakes, coilovers, arms and drive shafts that move with the suspension, plus camber, toe and caster per axle that you see on the tyres and feel in the handling.
 
 ## Long description
 
@@ -14,6 +14,8 @@ Suspension Tuning puts real brakes and suspension behind your wheels, then lets 
 - Big brake kits (320, 360 and 400 mm) as Brake Pads parts for any vehicle. A bigger disc heats up less, cools faster, fades later and wears less.
 - Eight new entries on the Paint screen: Brake Caliper, Brake Disc, Suspension, Dampers, Wheel Spacer, Lug Nuts, Knuckle & Arms and Drive Shaft.
 - A Brakes & Suspension page under Tuning, per axle: brake position, spacer length, mount positions, coilover top and size, and lower arm pivot. Copy and paste a setup between axles.
+- Wheel alignment per axle on the same page: camber, toe and caster. The tyres lean and point the way you set them, and camber changes how the car grips and turns once you are moving.
+- Multiplayer: your setup is saved on the car, and other players who have the plugin see your brakes, suspension and camber. It works on modded and vanilla servers.
 - Only on your own cars, and off until you switch it on for that car on the Brakes & Suspension page. Never on boats.
 
 ### What you need
