@@ -132,12 +132,14 @@ def palette_paints(mesh_pkg):
         data = open(os.path.join(VANILLA, "DataAsset", "VehicleParts", "AeroParts.uasset"), "rb").read()
         _body_parts = {m.decode() for m in re.findall(rb"/Game/[A-Za-z0-9_/]+", data)}
     return (mesh_pkg in _body_parts or "/Cars/Parts/Wheels/" in mesh_pkg
-            or re.search(r"/Cars/Models/(Duro|Muhan)/Bullbar_\d+$", mesh_pkg) is not None)
+            or re.search(r"/Cars/Models/(Duro|Muhan|Tavan)/Bullbar_\d+$", mesh_pkg) is not None)
 
 
 def plan(mesh_pkg):
     """[(index, slot, material, kind)] in StaticMaterials order; [] if the mesh is unknown."""
     slots = [(i, s, m, kind(s, m, k)) for i, (s, m, k) in enumerate(mesh_materials(mesh_pkg, (VANILLA, MAIN)))]
+    if "/Cars/Parts/Wheels/" not in mesh_pkg:  # 0.7.21 cars: a textured palette instance is still the palette
+        slots = [(i, s, m, "palette" if m == "MI_Palette_PolygonCity" else k) for i, s, m, k in slots]
     if not palette_paints(mesh_pkg):
         slots = [(i, s, m, "other" if k == "palette" else k) for i, s, m, k in slots]
     return slots
@@ -171,12 +173,13 @@ def copy_mesh(pkg):
     os.makedirs(NATIVE_WORK, exist_ok=True)
     tag = pkg[len("/Game/"):].replace("/", "_")
     t = json.load(open(to_json(src, os.path.join(NATIVE_WORK, tag + ".mesh.json")), encoding="utf-8"))
-    mat = next((i for i in t["Imports"] if i["ClassName"] == "Material" and i["ObjectName"] == "M_Palette"), None)
+    mat = next((i for i in t["Imports"] if i["ClassName"] in ("Material", "MaterialInstanceConstant")
+                and i["ObjectName"] in ("M_Palette", "MI_Palette_PolygonCity")), None)
     if not mat or mat["OuterIndex"] >= 0:
         return None
     t["Imports"][-mat["OuterIndex"] - 1]["ObjectName"] = GRAY_PKG
-    mat["ObjectName"] = GRAY
-    for n in (GRAY, GRAY_PKG):
+    mat["ObjectName"], mat["ClassName"] = GRAY, "Material"
+    for n in (GRAY, GRAY_PKG, "Material"):
         if n not in t["NameMap"]:
             t["NameMap"].append(n)
     t["NameMap"] = [new_pkg if x == pkg else x for x in t["NameMap"]]
@@ -356,14 +359,16 @@ def wanted(actor_file):
     return None
 
 
-def convert_all(regenerated=()):
+def convert_all(regenerated=(), only=None):
     """Every actor in the mod: restore from the pristine snapshot, convert, verify.
     regenerated: actors channel.py just rebuilt from the template (not restored).
+    only: convert just these actors, leave every other one as it is.
     Returns {actor name: [mesh slot names to paint]}."""
     os.makedirs(PRISTINE, exist_ok=True)
     os.makedirs(NATIVE_WORK, exist_ok=True)
     out, stats = {}, {"paint": 0, "copies": 0, "lamps": 0, "sections": 0, "failed": [], "untouched": 0}
-    names = sorted(f[:-7] for f in os.listdir(ACTORS) if f.endswith(".uasset"))
+    names = sorted(f[:-7] for f in os.listdir(ACTORS) if f.endswith(".uasset")
+                   and (only is None or f[:-7] in only))
     for n, name in enumerate(names, 1):
         base = os.path.join(ACTORS, name)
         snap = os.path.join(PRISTINE, name)
@@ -430,6 +435,8 @@ def demo():
     assert not palette_paints("/Game/Cars/Models/Bike/Gunthoo/CargoBox_01"), "a prop keeps its palette look"
     assert palette_paints("/Game/Cars/Models/Atlas/FrontBumper_01") and palette_paints("/Game/Cars/Models/Duro/Bullbar_02")
     assert "palette" not in {k for *_, k in plan("/Game/Cars/Models/Bike/Gunthoo/CargoBox_01")}
+    assert "palette" in {k for *_, k in plan("/Game/Cars/Models/Rocco/FrontBumper_01")}
+    assert "palette" not in {k for *_, k in plan("/Game/Cars/Parts/Wheels/Bora_L")}
     assert kind("Glass", "M_Glass", "") == "other" and kind("TailLight", "M_TailLight", "") == "lamp"
     print("ok")
 

@@ -1,6 +1,7 @@
 """MoreAttachments on 0.7.20, as its own Items table, listed by the DataTableFramework.
 
-    python MoreAttachments/channel.py
+    python MoreAttachments/channel.py        everything, from the 0.7.19 rows up
+    python MoreAttachments/channel.py add    only the listed new parts that have no row yet, onto the shipped table
 
     Items_MoreAttachments  one file: every MoreAttachments row (the free and premium
                            paks share it), plus vanilla's attachments with the scale
@@ -67,6 +68,7 @@ ACTOR_ROOT = "/Game/Objects/MoreAttachments"
 # repo: extract folders get overwritten by the next export (vanilla_extract was,
 # on 28 Oct, which made every 0.7.20 part look old). Delete the file to redo it.
 NEW_PARTS = os.path.join(HERE, "new_in_0.7.20.json")
+NEW_PARTS_721 = os.path.join(HERE, "new_in_0.7.21.json")  # against dc_work/update_1222/vanilla_extract_pre
 BASELINE = r"D:\MTLiveMap\vanilla_extract_server\MotorTown\Content"  # 0.7.19, Sep 2026
 WORK_MA = os.path.join(WORK, "ma")
 COMP = "Items"
@@ -104,7 +106,7 @@ def is_new(package):
 def new_in_0720(parts, have):
     """Part ids 0.7.20 added that no attachment covers yet -- from NEW_PARTS if saved."""
     if os.path.isfile(NEW_PARTS):
-        return set(load(NEW_PARTS))
+        return set(load(NEW_PARTS)) | set(load(NEW_PARTS_721))
     if os.path.isdir(os.path.join(BASELINE, "Cars", "Models", "Duro")):
         sys.exit(f"FAIL: {BASELINE} has 0.7.20 content -- it cannot tell new parts from old")
     ids = sorted(p["part_id"] for p in parts.values()
@@ -226,7 +228,8 @@ def set_name(row, text):
 
 def display_name(part):
     t = helpers["clean_part_name"](part["part_type"])
-    return (t + " " + helpers["clean_part_name"](part["part_id"])
+    pid = re.sub(r"([A-Za-z])(\d+)$", r"\1_\2", part["part_id"])  # Ventura_Fender01, as 0.7.21 names them
+    return (t + " " + helpers["clean_part_name"](pid)
             .replace(f" {part['part_type']} ", " ").replace(f" {t} ", " ")).strip()
 
 
@@ -330,6 +333,74 @@ def build_vendor(shipped_path, extra, dest, group_of):
     return out
 
 
+def paint_rows(rows, painted, template, body):
+    """One native paint slot per mesh slot the row's actor paints."""
+    for row in rows:
+        slots = prop(row, "AttachmentPaintSlots")
+        if slots is None:
+            continue
+        actor = prop(row, "AttachmentPartActorClass")["Value"]["AssetPath"]["PackageName"] or ""
+        names = painted.get(actor.rsplit("/", 1)[-1], [])
+        # a car wheel's paint sections are its rim (Wheel_01/02, as vanilla's own wheels);
+        # the tyre is the palette section and keeps its rubber
+        if names and all(n.startswith("Wheel_") for n in names):
+            # a car wheel's paint sections are its rim (Wheel_01/02, as vanilla's and
+            # Wheel Works' own wheels); the tyre is the palette section and keeps its rubber
+            pairs = [({"Value": n}, {"Value": labelled(body, "Rim" if len(names) == 1 else f"Rim {k + 1}")})
+                     for k, n in enumerate(names)]
+        else:
+            pairs = [({"Value": n}, {"Value": body if len(names) == 1 else labelled(body, f"Body {k + 1}")})
+                     for k, n in enumerate(names)]
+        slots["Value"] = paint_slots(pairs, template) if names else []
+
+
+def groups(parts):
+    """row name -> its part type, for the shop's order."""
+    # Hand-made extras (Attachment_BullbarMuhan_01) have no part row; their name still says what they are.
+    kinds = sorted({p["part_type"] for p in parts.values() if p["part_type"]}, key=len, reverse=True)
+    return lambda n: ((parts.get(n[len("Attachment_"):]) or {}).get("part_type")
+                      or next((k for k in kinds if k.lower() in n.lower()), None))
+
+
+def add():
+    """The listed new parts without a row yet, onto the table as shipped; every other row and actor stays as it is."""
+    path = os.path.join(MAIN, *OWN_TABLE[len("/Game/"):].split("/")) + ".uasset"
+    table = read(path, "own.shipped")
+    rows = rows_of(table)
+    by_id = {r["Name"]: r for r in rows}
+    before = {n: json.dumps(r) for n, r in by_id.items()}
+    vanilla = read(os.path.join(VANILLA, TABLE), "Items_AttachmentPart.vanilla")
+    template = next(prop(r, "AttachmentPaintSlots")["Value"][0] for r in rows_of(vanilla)
+                    if (prop(r, "AttachmentPaintSlots") or {}).get("Value"))
+    parts = part_sources()
+    listed = new_in_0720(parts, by_id)
+    fresh = [p for i, p in parts.items() if i in listed and "Attachment_" + i not in by_id]
+    donors = {False: by_id["Attachment_Vista_Bonnet_01"], True: next(r for n, r in by_id.items() if "Wheel" in n)}
+    made = []
+    for n, part in enumerate(fresh, 1):
+        new_actor(part)
+        made.append(new_row(donors[part["part_type"] == "Wheels"], part))
+        if n % 20 == 0:
+            print(f"  actors: {n}/{len(fresh)}", flush=True)
+    import native
+    names = {r["Name"] for r in made}
+    painted = native.convert_all(regenerated=names, only=names)
+    paint_rows(made, painted, template, whitened(next(p["Value"] for p in template["Value"] if p["Name"] == "Slot")))
+    by_id.update({r["Name"]: r for r in made})
+    order = place([r["Name"] for r in rows], [r["Name"] for r in made], groups(parts))
+    rows[:] = [by_id[n] for n in order]
+    register_names(table, [r["Name"] for r in made] + [x for r in made for x in fnames_in(r)])
+    framework.write_table(table, OWN_TABLE, MAIN)
+    back = {r["Name"]: json.dumps(r) for r in rows_of(read(path, "own.check"))}
+    changed = [n for n in before if back.get(n) != before[n]]
+    if changed or len(back) != len(before) + len(made):
+        sys.exit(f"FAIL: {len(back)} rows, existing rows changed: {changed[:5]}")
+    print(f"  {len(made)} new attachments, {len(before)} rows unchanged: {sorted(names)}")
+    new_ids = ["Attachment_" + i for i in parts if i in listed]
+    build_vendor(os.path.join(OLD, "main", VENDOR), new_ids, MAIN, groups(parts))
+    build_vendor(os.path.join(OLD, "premium", VENDOR), new_ids, PREMIUM, groups(parts))
+
+
 # ---- build ----------------------------------------------------------------------
 
 def main():
@@ -356,11 +427,7 @@ def main():
         new_actor(part)
         row = new_row(donors[part["part_type"] == "Wheels"], part)
         by_id[row["Name"]] = row
-    # Hand-made extras (Attachment_BullbarMuhan_01) have no part row; their name
-    # still says what they are.
-    kinds = sorted({p["part_type"] for p in parts.values() if p["part_type"]}, key=len, reverse=True)
-    group_of = lambda n: ((parts.get(n[len("Attachment_"):]) or {}).get("part_type")  # noqa: E731
-                          or next((k for k in kinds if k.lower() in n.lower()), None))
+    group_of = groups(parts)
     order = place([r["Name"] for r in own], ["Attachment_" + p["part_id"] for p in fresh], group_of)
     own = [by_id[n] for n in order]
     print(f"  {len(fresh)} new attachments: {sorted(p['part_id'] for p in fresh)}")
@@ -370,23 +437,7 @@ def main():
     import native
     painted = native.convert_all(regenerated={"Attachment_" + p["part_id"] for p in fresh})
     body = whitened(next(p["Value"] for p in template["Value"] if p["Name"] == "Slot"))
-    for row in own:
-        slots = prop(row, "AttachmentPaintSlots")
-        if slots is None:
-            continue
-        actor = prop(row, "AttachmentPartActorClass")["Value"]["AssetPath"]["PackageName"] or ""
-        names = painted.get(actor.rsplit("/", 1)[-1], [])
-        # a car wheel's paint sections are its rim (Wheel_01/02, as vanilla's own wheels);
-        # the tyre is the palette section and keeps its rubber
-        if names and all(n.startswith("Wheel_") for n in names):
-            # a car wheel's paint sections are its rim (Wheel_01/02, as vanilla's and
-            # Wheel Works' own wheels); the tyre is the palette section and keeps its rubber
-            pairs = [({"Value": n}, {"Value": labelled(body, "Rim" if len(names) == 1 else f"Rim {k + 1}")})
-                     for k, n in enumerate(names)]
-        else:
-            pairs = [({"Value": n}, {"Value": body if len(names) == 1 else labelled(body, f"Body {k + 1}")})
-                     for k, n in enumerate(names)]
-        slots["Value"] = paint_slots(pairs, template) if names else []
+    paint_rows(own, painted, template, body)
 
     scale = {n: prop(by_id["Attachment_Vista_Bonnet_01"], n)["Value"]
              for n in ("AttachmentScaleMin", "AttachmentScaleMax")}
@@ -438,8 +489,9 @@ def demo():
     assert place(["A_Cora_Bonnet", "A_Atlas_FB", "A_Zydro_FB", "A_Prop"], ["A_Duro_FB", "A_New_Thing"], kind)         == ["A_Cora_Bonnet", "A_Atlas_FB", "A_Duro_FB", "A_Zydro_FB", "A_Prop", "A_New_Thing"]
     assert display_name({"part_type": "FrontBumper", "part_id": "Duro_FrontBumper_01"}) \
         == "Front Bumper Duro 1"
+    assert display_name({"part_type": "Fender", "part_id": "Ventura_Fender01"}) == "Fender Ventura 1"
     print("ok")
 
 
 if __name__ == "__main__":
-    demo() if sys.argv[1:] == ["demo"] else main()
+    {"demo": demo, "add": add}.get(" ".join(sys.argv[1:]), main)()
