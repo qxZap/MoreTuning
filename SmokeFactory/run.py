@@ -16,8 +16,8 @@ own snow spray, a continuous tyre-smoke emitter; ours (the dirt cloud, white) wi
 import copy, json, os, subprocess, sys
 
 GUI = r"D:\MT\UAssetGUI.exe"
-USMAP = "MotorTown20261113"
-VANILLA = r"D:\MT\Output\Exports\MotorTown\Content"
+USMAP = "MotorTown721"   # 22 Dec 2026: 0.7.21
+VANILLA = r"D:\MTLiveMap\vanilla_extract\MotorTown\Content"   # 0.7.21 full extract (22 Dec 2026)
 HERE = os.path.dirname(os.path.abspath(__file__))
 WORK = os.path.join(HERE, "work")
 OUT = os.path.join(os.path.dirname(HERE), "qxZap_SmokeFactory_P", "MotorTown", "Content")

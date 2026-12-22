@@ -13,10 +13,9 @@ Items_CBRadio, adopted in DataTableFramework/registry.json (the framework lists 
 Items/Ch0019 file was never seen in game, 11-21). Vendor_TechStore gets it
 appended; no installed mod ships that vendor (Detail Works ships Car Supply, MoreAttachments the Garage).
 
-What a shop sells in game is NOT the vendor blueprint's list: it is baked into RawAssets/ItemSellers_Jeju_World.json
-(FMTBakedItemSellerData, one entry per seller with its map location), so the pak ships that file with CB_Handheld added
-to every tech store (the sellers that sell Furniture_Laptop_01). Found 11-21 after the item never showed up. The file is
-pulled from the installed game's pak, so a game update that rebakes it needs this rerun; no other mod ships it (checked).
+A shop's menu IS the vendor blueprint's MTVendorComponent.SellItems. RawAssets/ItemSellers_Jeju_World.json does not
+drive it (12-21: a net crane added there at 24 sellers showed nowhere). The 11-21 "the json is the stock" reading
+was confounded, since that build changed the blueprint too.
 """
 import copy
 import json
@@ -125,27 +124,6 @@ def handheld(items):
     return row
 
 
-RAW = "MotorTown/Content/RawAssets/ItemSellers_Jeju_World.json"
-
-
-def sellers():
-    """The game's baked shop lists with the handheld at every tech store -> (json text, stores changed)."""
-    import subprocess
-    sys.path.insert(0, r"D:\MTLiveMap")
-    from mt_paths import MT_AES_KEY
-    game = r"D:\SteamLibrary\steamapps\common\Motor Town\MotorTown\Content\Paks\MotorTown-Windows.pak"
-    raw = subprocess.run([r"D:\MTLiveMap\tools\repak.exe", "--aes-key", MT_AES_KEY, "get", game, RAW],
-                         capture_output=True, check=True).stdout
-    data = json.loads(raw)
-    n = 0
-    for sel in data["Sellers"]:
-        items = sel.get("sellItems", [])
-        if "Furniture_Laptop_01" in items and KEY not in items:
-            items.append(KEY)
-            n += 1
-    return json.dumps(data, indent=2), n
-
-
 def actor():
     """IT_HamRadio: the repair kit's hand actor, renamed, with the walkie-talkie and its hold. -> its class path."""
     donor = load(os.path.join(VANILLA, "Objects", "Item", "IT_TireRepairKit.uasset"), "IT_TireRepairKit.vanilla")
@@ -243,13 +221,6 @@ def build():
     if any("RawExport" in e["$type"] for e in back["Exports"]):
         sys.exit("FAIL: Vendor_TechStore reads back raw")
     print(f"  Vendor_TechStore: {len(sell)} items, the last {sell[-1]['Value']}")
-    text, n = sellers()
-    if not n:
-        sys.exit("FAIL: no tech store in ItemSellers_Jeju_World.json")
-    out = os.path.join(PAK, *RAW.split("/")[2:])
-    os.makedirs(os.path.dirname(out), exist_ok=True)
-    open(out, "w", encoding="utf-8").write(text)
-    print(f"  ItemSellers_Jeju_World.json: {KEY} at {n} tech store(s)")
 
 
 def demo():
