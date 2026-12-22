@@ -6,11 +6,11 @@ Find and join servers with more than 100 slots, and host one yourself.
 
 ## Long description
 
-Motor Town's server list hides every server with more than 100 slots, so a big server can't be found or joined, even when it's running and online. Hosting one takes extra settings in two places. Big Servers fixes both: one dll that does the player's part on your game and the host's part on a dedicated server.
+Motor Town caps a dedicated server at 100 slots, whatever its settings say, and its server list has been hiding servers with more. Big Servers fixes both: one dll that does the player's part on your game and the host's part on a dedicated server.
 
 ### What you get
 
-- On your game: servers with more than 100 slots show up in the server list like any other, and you can join them.
+- On your game: servers the list marks as hidden for having more than 100 slots show up like any other, and you can join them.
 - On a dedicated server: the slot count you set in DedicatedServerConfig.json is the one the server uses, past 100, with no launch options or ini edits.
 
 ### What you need
@@ -28,4 +28,4 @@ Settings are in MotorTown\Binaries\Win64\plugins\big_servers.ini, created on fir
 
 ### Good to know
 
-Players need Big Servers on their own game to see a big server in the list: without it, the game keeps hiding it. A server with 100 slots or fewer needs nothing; the plugin leaves it alone.
+The server list may show a big server as 100 slots; the server itself still uses the number you set. If the list hides big servers, players need Big Servers on their own game to see yours. A server with 100 slots or fewer needs nothing; the plugin leaves it alone.
