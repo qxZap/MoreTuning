@@ -20,7 +20,7 @@ MTNet changes the game the same way any mod does, just from a panel instead of a
 
 ### What you get
 
-- A control panel: press Ctrl+F9 in game to open it in your browser.
+- A control panel: press Ctrl+F9 to open it inside the game, Ctrl+F9 or Esc to close it.
 - Console variables: see the settings the game is running with, change them, or add any of the game's 2,500+ variables from a searchable list.
 - Templates, ready-made sets of settings that apply in one click:
   - Economy x2, x4, x5, x10, x20 and x100: bus, cargo, limo, taxi, tow and police patrol pay, autopilot XP, drift XP and race rewards.

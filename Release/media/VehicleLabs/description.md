@@ -4,9 +4,14 @@
 
 Extra rear winches and utility mounts on 34 trucks, fuel pumps on every tanker, and body parts you can take off any vehicle.
 
+## Update notes (0.7.21)
+
+- Rebuilt for Motor Town 0.7.21. The new vehicles get removable body parts too.
+- Fixed utility mounts landing on top of the factory ones on the Atlas 6x2 Garbage, Atlas 6x2 Tanker, Atlas 6x4 Semi, FL1, Jemusi Semi, Longhorn Semi, Dumpy and Maity. Boxes you already fitted on these may sit one or two mounts over: check them after updating.
+
 ## Long description
 
-Vehicle Labs 2.0 for 0.7.20
+Vehicle Labs for 0.7.21
 
 Ever wanted a second winch? Or a third? Or somewhere to actually put all those utility boxes?
 Now you can. Vehicle Labs opens up 34 trucks with extra rear winch points and utility mounts, hand-placed on each vehicle where there's really room for them. Nothing comes pre-fitted: the spots are there, you decide what goes on them.

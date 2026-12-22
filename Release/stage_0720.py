@@ -23,13 +23,28 @@ import sys
 
 GAME = r"D:\SteamLibrary\steamapps\common\Motor Town\MotorTown"
 PAKS = os.path.join(GAME, "Content", "Paks")
-LOADER_OUT = r"D:\MTLiveMap\mt_loader\out"
+PLUGINS = os.path.join(GAME, "Binaries", "Win64", "plugins")   # the installed plugins: what was tested is what ships
+PANEL_PAK = r"D:\MT\MoreTuning\qxZap_QXPanel_P.pak"   # the tuning panel's widgets, also inside the ECU and Suspension paks
 SERVER_PAK = r"D:\MT\MoreTuning\qxZap_MoreTuning_Server_P.pak"   # python ServerBuild/run.py --pack
 # the loader ships as GitHub built it from the public source, so the download matches the release's hash
-LOADER_RELEASE = "v1.0"   # qxZap/mt-plugin-loader; bump with each release/<version> branch
+LOADER_RELEASE = "v1.1"   # qxZap/mt-plugin-loader; bump with each release/<version> branch
 LOADER_DLL = os.path.join(os.path.dirname(os.path.abspath(__file__)), "work", "loader-" + LOADER_RELEASE, "version.dll")
 MTNET_TEMPLATES = r"D:\MTLiveMap\mt_loader\plugins\mt_net_templates"
 DEST = os.path.join(os.path.expanduser("~"), "Documents", "MoreTuning 0720")
+
+
+def _release_name(env=r"D:\MTLiveMap\.env"):
+    """The one mod + plugin name, MTMI_RELEASE_NAME in the island's .env (15 Dec 2026)."""
+    try:
+        for line in open(env, encoding="utf-8", errors="replace"):
+            if line.startswith("MTMI_RELEASE_NAME=") and line.split("=", 1)[1].strip():
+                return line.split("=", 1)[1].strip().strip('"')
+    except OSError:
+        pass
+    return "BoaterTown"
+
+
+RELEASE = _release_name()
 
 WIN64 = os.path.join("MotorTown", "Binaries", "Win64")
 PAKDIR = os.path.join("MotorTown", "Content", "Paks")
@@ -48,7 +63,7 @@ DOWNLOADS = [
     # ---- mods: paks, bought and used in the game ----
     ("2 Mods", "MoreTuning", ["qxZap_MoreTuning_P.pak"], None,
      "The parts pack: engines, transmissions, turbos, brakes and the cabin sound mix.",
-     "DataTable Framework, and Maja's Trailer Works (V8 for 0.7.20, from her mod page): the hitch hook and "
+     "DataTable Framework, and Maja's Trailer Works in its 0.7.21 version, from her mod page: the hitch hook and "
      "the MW winches are hers now.", "ECU Tuning plugin reads its supercharger and turbo parts (optional)."),
     ("2 Mods", "MoreTuning - Server", [SERVER_PAK], None,
      "MoreTuning for a dedicated server, so players with MoreTuning can join it: the same parts and stats, "
@@ -74,35 +89,33 @@ DOWNLOADS = [
     ("2 Mods", "Tehs Engine Sound Pack", ["Z_TehsEngineSoundPack_P.pak"], None,
      "Teh's 16 engines with their own sounds.",
      "DataTable Framework.", ""),
-    ("2 Mods", "Arini Map", ["qxZap_Arini_P.pak"], None,
-     "The Arini island: roads, towns, delivery points, the harbours and their sea lanes.",
+    # 15 Dec 2026, the user: ONE mod (the island + Boater Town's boats) and ONE plugin, both named RELEASE.
+    ("2 Mods", RELEASE, ["qxZap_" + RELEASE + "_P.pak"], None,
+     "The Arini island with Mangalia, the seabed, the reef and the racetracks, and Boater Town: the boats, ships "
+     "and submarine with their dealers, the harbours and their sea lanes, the sea life. Replaces Arini Map and the "
+     "old Boater Town pak: delete qxZap_Arini_P.pak and BoaterTown_P.pak. New name: enable it once in Mods [Review].",
      "DataTable Framework.",
-     "Boater Town (the boats that use the harbours). New name: enable it once in Mods [Review]."),
+     RELEASE + " plugin: drives and floats the boats, swimming, the harbours' capacity (without it boats sit on land)."),
     ("2 Mods", "Arini Vehicles", ["Biceps_P.pak"], None,
      "Arini's vehicles.",
-     "DataTable Framework.", "Arini Map."),
+     "DataTable Framework.", RELEASE + " mod (the island)."),
     ("2 Mods", "VehicleLabs", ["VehicleLabs_1_P.pak"], None,
      "Fuel pumps, the bulk economy, and body parts you can take off a vehicle.",
-     "DataTable Framework.", "Arini Map: its vehicle rows go on top of Arini's."),
+     "DataTable Framework.", RELEASE + " mod: its vehicle rows go on top of the island's."),
     ("2 Mods", "Crisp Sky", ["CrispSky_P.pak"], None,
      "A clearer, crisper sky.",
      "Nothing.", ""),
-    ("2 Mods", "Boater Town", ["BoaterTown_P.pak"], None,
-     "The boats, the ships and the helicopter, with their dealers and the harbour delivery points. "
-     "They are bought here -- to drive them you need a plugin (see below).",
-     "DataTable Framework, Arini Map.",
-     "Sea plugin: drives and floats the boats and ships (without it they sit on land). "
-     "Helicopter plugin: makes the helicopter fly. Boater Town plugin: harbour capacity."),
-
     # ---- bundles: a plugin and its own pak, shipped and installed together ----
     ("3 Bundles", "ECU Tuning", ["qxZap_ECUTuning_P.pak"], "mt_plugin_ECUTuning.dll",
      "Per-vehicle engine tuning in the garage: timing, fuel, boost, anti-lag; pops, bangs and flames. "
-     "The pak is the turbo flutter and supercharger whine.",
+     "The pak is the turbo flutter, the supercharger whine and the tuning panel.",
      "Plugin Loader.", "MoreTuning (supercharger/turbo parts), Tehs Engine Sound Pack."),
     ("3 Bundles", "Suspension Tuning", ["qxZap_SuspensionVisuals_P.pak"], "mt_plugin_SuspensionTuning.dll",
-     "Brakes & Suspension page: big brake kits, calipers and discs you can see and paint, per-axle "
-     "suspension geometry. Off per car until you switch it on in the garage.",
-     "Plugin Loader.", ""),
+     "Brakes & Suspension page: big brake kits, calipers and discs you can see and paint, per-axle suspension "
+     "geometry, wheel alignment (camber, toe, caster) that shows on the tyres and changes the handling, and tyre pressure that "
+     "changes your grip. Your setup "
+     "is saved on the car and other players with the plugin see it. Off per car until you switch it on in the garage.",
+     "Plugin Loader, DataTable Framework (for the big brake kits).", ""),
     ("3 Bundles", "Capitalist Economy", ["qxZap_CapitalistEconomy_P.pak"], "mt_plugin_CapitalistEconomy.dll",
      "Cargo pays by straight-line distance, real weight and size, and fragility.",
      "Plugin Loader.",
@@ -110,27 +123,40 @@ DOWNLOADS = [
     ("3 Bundles", "Smoke Factory", ["qxZap_SmokeFactory_P.pak"], "mt_plugin_SmokeFactory.dll",
      "Longer-lasting, bigger, rising tyre smoke, and thick dust that hangs in the air off dirt "
      "and snow. The pak gives snow its dust.",
-     "Plugin Loader.", "Arini Map: its snow gets this dust too."),
+     "Plugin Loader.", ""),
+
+    ("3 Bundles", "Analog Communication", ["qxZap_CBRadio_P.pak"], "mt_plugin_CBRadio.dll",
+     "Talk to other players over a CB radio in your vehicle, or over a ham radio you carry on foot, with real radio "
+     "sound that fades with distance.",
+     "Plugin Loader.", "Players hear each other only if both have it installed."),
 
     # ---- plugins: one dll each; the loader is its own download ----
-    ("4 Plugins", "Sea (boats and swimming)", [], "mt_plugin_Sea.dll",
-     "Drives and floats every boat and ship on the game's own waves, and lets you swim.",
-     "Plugin Loader.", "Boater Town mod: the boats themselves."),
+    ("4 Plugins", RELEASE + " (plugin)", [], "mt_plugin_" + RELEASE + ".dll",
+     "Everything that moves on and under the water, in one plugin: boats and ships float and drive on the game's waves, "
+     "swimming and diving, sea life, the harbour delivery points and water garages, cars that float, rentals at sea "
+     "kept alive. Replaces mt_plugin_Sea.dll, mt_plugin_Swim.dll, mt_plugin_Boats.dll and mt_plugin_RentalGrace.dll: "
+     "delete those (while one is there, its part of this plugin stays off).",
+     "Plugin Loader, " + RELEASE + " mod.", ""),
     ("4 Plugins", "Helicopter", [], "mt_plugin_Helicopter.dll",
      "Makes the helicopter fly: W is the collective, steering yaws.",
-     "Plugin Loader, Boater Town mod (the aircraft).", ""),
-    ("4 Plugins", "Boater Town (plugin)", [], "mt_plugin_BoaterTown.dll",
-     "Gives the harbour delivery points their capacity and cargo list.",
-     "Plugin Loader, Boater Town mod, Arini Map.", ""),
+     "Plugin Loader, " + RELEASE + " mod (the aircraft).", ""),
     ("4 Plugins", "Wheel Size Unlimited", [], "mt_plugin_WheelSizeUnlimited.dll",
      "Wheel radius and width tuning, and any wheel on any vehicle.",
      "Plugin Loader.", "A dedicated server needs the Plugin Loader and this plugin too, or it pulls sizes back to "
      "0.80 - 1.20 when a player joins (and their game saves that)."),
     ("4 Plugins", "Attachment Tweaks", [], "mt_plugin_AttachmentTweaks.dll",
-     "Tools for any attachment: per-section lamp control, the placement clipboard.",
+     "Tools for any attachment: per-section lamp control; copy, paste and mirror in the placement window.\n"
+     "100 attachments per vehicle instead of 20 when you play alone. With anyone else in the session (any server, or "
+     "people joining you) it uses the game's normal 20 automatically, so it never stops you joining. Nothing to set.\n"
+     "Scaled-down attachments (small round lights and the like) no longer disappear a few metres away.\n\n"
+     "ATTACHMENTS 21 TO 100 ARE KEPT SAFE\n"
+     "If the game ever saves without this plugin, it takes every attachment past the 20th off the vehicle. The plugin "
+     "keeps a copy of them in %LOCALAPPDATA%\\MotorTown\\Saved\\SaveGames\\AttachmentStash.txt and puts them back the "
+     "next time the vehicle spawns. Before it puts anything back, it copies your save folder to "
+     "SaveGames_AttachmentTweaks_<date>.",
      "Plugin Loader.", "MoreAttachments."),
-    ("4 Plugins", "Custom Plates", [], "mt_plugin_CustomPlates.dll",
-     "License plates you design in the garage.",
+    ("4 Plugins", "Custom Plates", [PANEL_PAK], "mt_plugin_CustomPlates.dll",
+     "License plates you design in the garage. The pak is the design panel: enable it once in Mods [Review].",
      "Plugin Loader.", ""),
     ("4 Plugins", "Rear Cam", [], "mt_plugin_RearCam.dll",
      "A backup camera on the dashboard screen while reversing.",
@@ -140,6 +166,9 @@ DOWNLOADS = [
      "Plugin Loader.", ""),
     ("4 Plugins", "Company Size Unlimited", [], "mt_plugin_CompanySizeUnlimited.dll",
      "Up to 100 company vehicles, a flat 50,000 a vehicle slot.",
+     "Plugin Loader.", ""),
+    ("4 Plugins", "Bulk Mod Control", [], "mt_plugin_BulkModControl.dll",
+     "Enable All and Disable All buttons on the main menu's Mods [Review] screen. Takes effect at the next start.",
      "Plugin Loader.", ""),
     ("4 Plugins", "Vehicle Parker", [], "mt_plugin_VehicleParker.dll",
      "Ctrl+F10: every vehicle you own goes back to your list (campers stay).",
@@ -154,15 +183,15 @@ DOWNLOADS = [
      "Removes the see-through vehicle view: C goes third person, far, first person.\n"
      "Multiplayer: each player installs it for themselves; a server does not need it.",
      "Plugin Loader.", ""),
-    ("4 Plugins", "Performance", [], "mt_plugin_Performance.dll",
-     "A frame-rate governor: eases the heaviest work when the frame rate stays low.",
+    ("4 Plugins", "Performance Town", [], "mt_plugin_PerformanceTown.dll",
+     "More frames and fewer stutters: work the game does every frame for things you cannot see is done less often.",
      "Plugin Loader.", ""),
     ("4 Plugins", "MTNet", [], "mt_plugin_MTNet.dll",
      "The in-game panel (Ctrl+F9) for server and console settings.",
      "Plugin Loader.", "Keep it off on a dedicated server."),
     ("4 Plugins", "ZMT Loader", [], "mt_plugin_ZMTLoader.dll",
      "Finds the items, parts, vehicles and decals your other mods add outside the DataTable Framework and adds "
-     "them to it when the game starts. Nothing on disk is changed.",
+     "them to it when the game starts. It doesn't change your other mods.",
      "Plugin Loader, DataTable Framework.", ""),
     ("4 Plugins", "Motortown Connect", [], "mt_plugin_MotortownConnect.dll",
      "The network side: direct IP connections.",
@@ -176,9 +205,9 @@ DOWNLOADS = [
      "#poi <name> goes to a saved point of interest. Reads plugins\\pois.txt.",
      "Plugin Loader.", ""),
     ("5 Not for release", "Swim animations (held back)", ["qxZap_Swim_P.pak"], None,
-     "The swim montages. Held back: the game crashed when the swim played them; the Sea plugin ships "
+     "The swim montages. Held back: the game crashed when the swim played them; the " + RELEASE + " plugin ships "
      "with the animation off.",
-     "Sea plugin.", ""),
+     RELEASE + " plugin.", ""),
 ]
 
 NOT_OURS = [
@@ -207,7 +236,8 @@ differs: that is the engine sounds, which only players have, and it is expected.
 
 
 def readme(name, what, needs, works, files):
-    lines = [name, "=" * len(name), "", what, "", "NEEDS: " + needs]
+    lines = [name, "=" * len(name), "", what, "", "GAME VERSION: 0.7.21",
+             "NEEDS: " + needs.replace("Plugin Loader", "Plugin Loader 1.1 or later", 1)]
     if works:
         lines += ["WORKS WITH: " + works]
     lines += ["", "FILES:"] + ["  " + f for f in files] + ["", SERVER_INSTALL if name.endswith("Server") else INSTALL]
@@ -225,7 +255,7 @@ def plan():
         if dll == "LOADER":
             files.append((LOADER_DLL, os.path.join(WIN64, "version.dll")))
         elif dll:   # the plugin alone: the loader is its own download, which every plugin needs
-            files.append((os.path.join(LOADER_OUT, "plugins", dll), os.path.join(WIN64, "plugins", dll)))
+            files.append((os.path.join(PLUGINS, dll), os.path.join(WIN64, "plugins", dll)))
         if dll == "mt_plugin_MTNet.dll" and os.path.isdir(MTNET_TEMPLATES):
             for f in sorted(os.listdir(MTNET_TEMPLATES)):
                 if f.endswith(".json"):
@@ -244,7 +274,7 @@ def index_text(downloads):
              "5 Not for release   dev tools and held-back work, kept apart on purpose",
              "",
              "A vehicle is bought from its MOD; a PLUGIN makes it move. The boats, ships and helicopter",
-             "come with the Boater Town mod; the Sea plugin drives the boats, the Helicopter plugin flies it.",
+             "come with the " + RELEASE + " mod; the " + RELEASE + " plugin drives the boats, the Helicopter plugin flies it.",
              ""]
     group = None
     for folder, files, _ in downloads:
@@ -268,16 +298,22 @@ def fetch_loader():
                         "-p", "version.dll", "-D", os.path.dirname(LOADER_DLL)], check=True)
 
 
-def build():
+def build(only=None):
+    """only: download names to restage in place (the rest of DEST, zips included, is left alone)."""
     fetch_loader()
     downloads = plan()
+    if only:
+        downloads = [d for d in downloads if d[0].split(os.sep, 1)[1] in only]
+        assert len(downloads) == len(only), f"unknown download in {only}"
     missing = [s for _, files, _ in downloads for s, _ in files if not os.path.exists(s)]
     if missing:
         sys.exit("FAIL: missing sources:\n  " + "\n  ".join(missing))
-    if os.path.isdir(DEST):
+    if os.path.isdir(DEST) and not only:
         shutil.rmtree(DEST)
     for folder, files, text in downloads:
         root = os.path.join(DEST, folder)
+        if only and os.path.isdir(root):
+            shutil.rmtree(root)
         for src, rel in files:
             dst = os.path.join(root, rel)
             os.makedirs(os.path.dirname(dst), exist_ok=True)
@@ -285,6 +321,9 @@ def build():
         with open(os.path.join(root, "README.txt"), "w", encoding="utf-8", newline="\r\n") as f:
             f.write(text)
         print(f"  {folder}: {len(files)} file(s)")
+    if only:
+        print(f"{len(downloads)} download(s) restaged in {DEST}")
+        return
     with open(os.path.join(DEST, "README.txt"), "w", encoding="utf-8", newline="\r\n") as f:
         f.write(index_text(downloads))
     media = os.path.join(os.path.dirname(os.path.abspath(__file__)), "media")
@@ -310,4 +349,5 @@ def demo():
 
 
 if __name__ == "__main__":
-    demo() if sys.argv[1:] == ["demo"] else build()
+    # python Release/stage_0720.py only "BoaterTown" "BoaterTown (plugin)"   restage those downloads, nothing else
+    demo() if sys.argv[1:] == ["demo"] else build(sys.argv[2:] if sys.argv[1:2] == ["only"] else None)

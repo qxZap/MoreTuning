@@ -4,6 +4,11 @@
 
 Cargo pays for what it really is: its weight, its size, how fragile it is and how far it really travels. Every cargo can be stacked, big loads lose the volume discount, warehouses hold ten times more, and your company's NPC buses, taxis and food deliveries count toward town status.
 
+## Update notes (22 Dec 2026)
+
+- Updated for Motor Town 0.7.21.
+- Fixed cargo getting more expensive every time you loaded your world. The game now saves waiting cargo with its price, and Capitalist Economy raised that price again on every load. Cargo that already grew to a silly price goes back to a normal one.
+
 ## Update notes (26 Nov 2026)
 
 - Works with MTNet's templates: a setting your MTNet template sets is now left to MTNet. Before, Capitalist Economy wrote its own value over it about two minutes into the world, so MTNet's Cargo Stack Unlimited was undone (the stack height went back to 8.4 m).

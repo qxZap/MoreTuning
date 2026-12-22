@@ -10,7 +10,7 @@ Smoke Factory changes the game's own tyre smoke and the dust your wheels raise. 
 
 ### What you get
 
-- Smoke that hangs around four times longer.
+- Smoke that hangs around two and a half times longer.
 - Puffs half again as big.
 - Smoke that rises instead of hugging the ground.
 - Smoke that stays where you slid instead of chasing the car.
@@ -29,7 +29,7 @@ Smoke Factory changes the game's own tyre smoke and the dust your wheels raise. 
 3. Start the game and enable qxZap_SmokeFactory_P under Mods [Review] in the main menu.
 
 Settings are in MotorTown\Binaries\Win64\plugins\smoke_factory.ini, created on first launch.
-- [Smoke], the tyre smoke: LifetimeScale (4), SizeScale (1.5), RiseSpeed (40), DragScale (0.3), InheritScale (0.3), and LowEffects=1 to keep smoke and dust near vanilla whatever your settings.
+- [Smoke], the tyre smoke: StartTemp (200) and FullTemp (260), the tyre temperature in °C where smoke starts and where it is thickest, LifetimeScale (2.5), SizeScale (1.5), RiseSpeed (40), DragScale (0.3), InheritScale (0.3), and LowEffects=1 to keep smoke and dust near vanilla whatever your settings.
 - [Dust]: LifetimeScale (6), SizeScale (1.5), PuffScale (3), DensityScale (2), VelocityScale (0.4), VelocityCap (400), DragScale (2.5), Hold (0.3, lower keeps the cloud thick for longer).
 
 Restart the game after a change. Disabled=1 under [General] turns the plugin off.
