@@ -45,6 +45,7 @@ MANIFEST = os.path.join(HERE, "composites.json")
 # DTF_WORK: a private scratch folder per run, so two builds (ours, Arini's own_tables.py) never write the same files
 WORK = os.environ.get("DTF_WORK") or os.path.join(HERE, "..", "Rebase", "work", "fw")
 MARKER = b"Default__CompositeDataTable"
+HUBS = "/Game/DataTableFramework/Hubs/"  # composites a fix pak ships (slide_fix.py), listed here as parents
 
 
 def game_path_to_file(package):
@@ -154,7 +155,7 @@ def add_parents(comp_table, packages):
         name = pkg.rsplit("/", 1)[1]
         outer = add_import(comp_table, pkg, 0, "/Script/CoreUObject", "Package")
         obj = add_import(comp_table, name, outer, template["ClassPackage"],
-                         template["ClassName"])
+                         "CompositeDataTable" if pkg.startswith(HUBS) else template["ClassName"])
         entry = copy.deepcopy(plist[0])
         entry["Name"] = str(len(plist))
         entry["Value"] = obj

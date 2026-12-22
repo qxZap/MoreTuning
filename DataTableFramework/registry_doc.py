@@ -30,6 +30,10 @@ CHANNEL_HISTORY = [
 SLOTS_TAKEN = {
     1: "Austin - Overlord HX8 1.0.2 (VehicleParts, Vehicles: Atlas 112, Decals)",
     2: "Atlas 8x4 Container (MotorTown(WIP) 7.20; Vehicles + dealer, row Atlas_8x4_Container; reserved 2026-11-20)",
+    3: "randominsurgent - Rascal Heavy Mining and Haulage (Vehicles, VehicleParts + dealer: Rascal 8x4, Titan 10x10, Dumpo, dollies; reserved 2026-12-22)",
+    4: "randominsurgent - Rascal Heavy Mining and Haulage, Flatbed Add-on (Vehicles, VehicleParts + dealer; reserved 2026-12-22)",
+    5: "randominsurgent - Rascal Heavy Mining and Haulage (future add-on; reserved 2026-12-22)",
+    6: "randominsurgent - Rascal Heavy Mining and Haulage (future add-on; reserved 2026-12-22)",
     32: "Austin - Overlord HX8 1.0.2 (VehicleParts: AusV tyre compounds)",
 }
 
@@ -110,10 +114,10 @@ def main():
 def demo():
     reg = {"adopted": {"VehicleParts": {"/Game/A/T1": "Rak - Heavy Haul Pack", "/Game/A/T2": "qxZap - MoreTuning (own rows)"},
                        "Items": {"/Game/B/T3": "Rak - Heavy Haul Pack"}},
-           "reserved": {"slots": 3, "tables": {"Vehicles": "DT_Vehicles"}}}
+           "reserved": {"slots": 7, "tables": {"Vehicles": "DT_Vehicles"}}}
     md = render(reg)
     assert "**3 mod tables** in 2 composites, from **2 authors**" in md, md[:400]
-    assert "### Rak (2)" in md and "| Slot01 | Austin - Overlord HX8" in md and "| Slot03 | free |" in md
+    assert "### Rak (2)" in md and "| Slot01 | Austin - Overlord HX8" in md and "| Slot07 | free |" in md
     assert author("qxZap & satigt3 - MoreAttachments (free)") == "qxZap & satigt3"
     assert author("Suspension Expansion (0.7.20 port by qxZap)") == "Suspension Expansion"
     print("demo ok")

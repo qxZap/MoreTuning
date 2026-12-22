@@ -11,7 +11,7 @@
     "VehicleParts": {
       "/Game/DataAsset/VehicleParts/Wheels_PT": "Proxy - TechWheels / WheelSizeUnlimited",
       "/Game/DataAsset/VehicleParts/VehicleParts_Proxy": "Proxy - TechTrailers (TrailerHitch_ProxyRing)",
-      "/Game/DataAsset/VehicleParts/VehicleParts_ProxyCaravanTires": "Proxy - TechTrailers (8 vanilla tyre rows + his trailers in VehicleTypes; before MoreTuning, whose copies clear VehicleTypes). Not adopted: VehicleParts_ProxyCaravanWheels, 16 vanilla Wheels rows that would put vanilla meshes back on Maja's Wheel Works; WheelSizeUnlimited clears the gates anyway",
+      "/Game/DataAsset/VehicleParts/VehicleParts_ProxyCaravanTires": "Proxy - TechTrailers (8 vanilla tyre rows + its trailers in VehicleTypes; before MoreTuning, whose copies clear VehicleTypes). Not adopted: VehicleParts_ProxyCaravanWheels, 16 vanilla Wheels rows that would put vanilla meshes back on Maja's Wheel Works; WheelSizeUnlimited clears the gates anyway",
       "/Game/HX8/OverlordParts/DT_HX8_LegacyParts": "Austin - Overlord HX8",
       "/Game/HX8/OverlordParts/DT_Overlord_GarageParts": "Austin - Overlord HX8",
       "/Game/HX8/ExhaustTipsR135/DT_HX8_ExhaustTips": "Austin - Overlord HX8",
@@ -34,7 +34,9 @@
       "/Game/RakMods/HeavyHaulPack/Parts/RHHP_Misc": "Rak - Heavy Haul Pack",
       "/Game/DataAsset/VehicleParts/VehicleParts_Biceps": "qxZap/sati - Biceps",
       "/Game/DataAsset/VehicleParts/VehicleParts_BoaterTown": "qxZap - Boater Town: Beyond the Waves (boat winches, propellers; built by the Arini session)",
+      "/Game/DataAsset/VehicleParts/VehicleParts_RanchWoodRack": "qxZap - Ranch Wood Rack (optional stake rack part for the Ranch)",
       "/Game/DataAsset/VehicleParts/VehicleParts_ProxyWorkStar": "SlideZone/Proxy - listed by zzzzSlideZone_ProxyTech_Compat_7.20 (not installed here; a missing parent is skipped)",
+      "/Game/DataTableFramework/Hubs/SlideZone/VehicleParts_SlideZone": "qxZap - SlideZone fix (hub for Slide's tables, optional pak)",
       "/Game/DataAsset/VehicleParts/VehicleParts_SlidesSZ745": "SlideZone/Proxy - listed by zzzzSlideZone_ProxyTech_Compat_7.20 (not installed here; a missing parent is skipped)",
       "/Game/DataAsset/VehicleParts/VehicleParts_SlidesSI500XL": "SlideZone/Proxy - listed by zzzzSlideZone_ProxyTech_Compat_7.20 (not installed here; a missing parent is skipped)",
       "/Game/DataAsset/VehicleParts/VehicleParts_SlidesC500Chassis": "SlideZone/Proxy - listed by zzzzSlideZone_ProxyTech_Compat_7.20 (not installed here; a missing parent is skipped)",
@@ -55,26 +57,32 @@
       "/Game/DataAsset/VehicleParts/VehicleParts_ProxyTrackLoader": "Proxy - TechTrackLoader",
       "/Game/DataAsset/VehicleParts/VehicleParts_ProxyTrackLoaderEngine": "Proxy - TechTrackLoader",
       "/Game/DataAsset/VehicleParts/VehicleParts_ProxyTrackLoaderTrans": "Proxy - TechTrackLoader",
-      "/Game/DataAsset/VehicleParts/VehicleParts_SuspensionTuning": "qxZap - Suspension Tuning (Big Brake Kits; was rtwin's Slot01 until 2026-11-19, Overlord took it)"
+      "/Game/DataAsset/VehicleParts/VehicleParts_SuspensionTuning": "qxZap - Suspension Tuning (Big Brake Kits; was rtwin's Slot01 until 2026-11-19, Overlord took it)",
+      "/Game/DataAsset/VehicleParts/VehicleParts_RascalHeavyHaul": "Rascal - Heavy Haul (its 21 parts; RascalCompat/build.py moves them out of its CargoBed copy)"
     },
     "Cargos": {
       "/Game/DataAsset/Cargos_Proxy": "Proxy - Oversize Cargo",
       "/Game/DataAsset/Cargos_Arini": "qxZap - Arini island (new_cargos rows)",
-      "/Game/DataAsset/Cargos_CapitalistEconomy": "qxZap - Capitalist Economy (vanilla rows, stacking on, no volume discount)"
+      "/Game/DataAsset/Cargos_CapitalistEconomy": "qxZap - Capitalist Economy (vanilla rows, stacking on, no volume discount)",
+      "/Game/DataAsset/Cargos_BoaterTown": "qxZap - Boater Town: Beyond the Waves (reserved 2026-12-22 for its cargo; a missing table is skipped)"
     },
     "Items": {
       "/Game/DataAsset/Items/Items_MajasDetailWorks": "Maja - Detail Works",
+      "/Game/DataTableFramework/Hubs/SlideZone/Items_SlideZone": "qxZap - SlideZone fix (hub for Slide's tables, optional pak)",
       "/Game/DataAsset/Items/Items_SlidesAttachments": "SlideZone - Slide Industries Attachments",
       "/Game/DataAsset/Items/Items_SlidesDashboards": "SlideZone - Slide Industries Attachments",
       "/Game/DataAsset/Items/Items_MoreAttachments": "qxZap & satigt3 - MoreAttachments (free and premium share it)",
       "/Game/DataAsset/Items/Items_SlidesHarbour": "SlideZone/Proxy - listed by zzzzSlideZone_ProxyTech_Compat_7.20 (not installed here; a missing parent is skipped)",
       "/Game/DataAsset/Items/Items_ProxyRepair": "Proxy - TechRepairKit",
       "/Game/DataAsset/Items/Items_SlidesPlaceables": "SlideZone/Proxy - listed by zzzzSlideZone_ProxyTech_Compat_7.20 (not installed here; a missing parent is skipped)",
-      "/Game/DataAsset/Items/Items_CBRadio": "qxZap - CB Radio (the CB Handheld Radio item, sold at the tech store)"
+      "/Game/DataAsset/Items/Items_CBRadio": "qxZap - CB Radio (the CB Handheld Radio item, sold at the tech store)",
+      "/Game/DataAsset/Items/Items_BoaterTown": "qxZap - Boater Town (Attachment_BT_NetCrane, the fishing net crane, boats only; built by the Arini session)"
     },
     "CharacterBodyParts": {
+      "/Game/DataTableFramework/Hubs/SlideZone/CharacterBodyParts_SlideZone": "qxZap - SlideZone fix (hub for Slide's tables, optional pak)",
       "/Game/DataAsset/CharacterBody/CharacterBodyParts_Slides": "SlideZone - Slide Industries Attachments",
-      "/Game/DataAsset/CharacterBody/CharacterBodyParts_Biceps": "qxZap/sati - Biceps"
+      "/Game/DataAsset/CharacterBody/CharacterBodyParts_Biceps": "qxZap/sati - Biceps",
+      "/Game/DataAsset/CharacterBody/CharacterBodyParts_BoaterTown": "qxZap - Boater Town: Beyond the Waves (reserved 2026-12-22 for its clothing and gear; a missing table is skipped)"
     },
     "Vehicles": {
       "/Game/DataAsset/Vehicles/Vehicles_Arini": "qxZap - Arini island (changed + added vehicle rows, incl. Crany and Goliath4-DB from Vehicles_Deprecated)",
@@ -89,6 +97,7 @@
       "/Game/DataAsset/Vehicles/Vehicles_ProxyTechStepDeck": "Proxy - TechTrailers (listed by his composite)",
       "/Game/DataAsset/Vehicles/Vehicles_ProxyWorkStar": "SlideZone/Proxy - listed by zzzzSlideZone_ProxyTech_Compat_7.20 (not installed here; a missing parent is skipped)",
       "/Game/DataAsset/Vehicles/Vehicles_ProxyForklift": "Proxy - TechTrackLoader (forklift)",
+      "/Game/DataTableFramework/Hubs/SlideZone/Vehicles_SlideZone": "qxZap - SlideZone fix (hub for Slide's tables, optional pak)",
       "/Game/DataAsset/Vehicles/Vehicles_SlidesTCC": "SlideZone/Proxy - listed by zzzzSlideZone_ProxyTech_Compat_7.20 (not installed here; a missing parent is skipped)",
       "/Game/DataAsset/Vehicles/Vehicles_SlidesSZ745": "SlideZone/Proxy - listed by zzzzSlideZone_ProxyTech_Compat_7.20 (not installed here; a missing parent is skipped)",
       "/Game/DataAsset/Vehicles/Vehicles_SlidesWorkStar7600": "SlideZone/Proxy - listed by zzzzSlideZone_ProxyTech_Compat_7.20 (not installed here; a missing parent is skipped)",
@@ -122,7 +131,24 @@
       "/Game/DataAsset/Vehicles/Vehicles_SlidesProxyStinger9T": "SlideZone/Proxy - listed by zzzzSlideZone_ProxyTech_Compat_7.20 (not installed here; a missing parent is skipped)",
       "/Game/DataAsset/Vehicles/Vehicles_SlidesProxyStinger9": "SlideZone/Proxy - listed by zzzzSlideZone_ProxyTech_Compat_7.20 (not installed here; a missing parent is skipped)",
       "/Game/DataAsset/Vehicles/Vehicles_ProxyHighwayHauler": "SlideZone/Proxy - listed by zzzzSlideZone_ProxyTech_Compat_7.20 (not installed here; a missing parent is skipped)",
-      "/Game/DataAsset/Vehicles/Vehicles_ProxyTrackLoader": "Proxy - TechTrackLoader"
+      "/Game/DataAsset/Vehicles/Vehicles_ProxyTrackLoader": "Proxy - TechTrackLoader",
+      "/Game/DataAsset/Vehicles/Vehicles_RascalHeavyHaul": "Rascal - Heavy Haul (its 5 vehicles; RascalCompat/build.py moves them out of its Vehicles_Trailers copy)"
+    },
+    "Decals": {
+      "/Game/DataAsset/Decals_MTCTF": "Decals composite parent (gameresource.py), between Decals_Vanilla and the 32 DT_Decals slots, in Slide's-compat order. Listed by Slide's compat; not installed here, so skipped",
+      "/Game/DataAsset/Decals_BBT": "listed by Slide's compat (not installed here)",
+      "/Game/DataAsset/Decals_TNG": "listed by Slide's compat (not installed here)",
+      "/Game/DataAsset/Decals_Maja": "Maja - Decal Pack (362 rows)",
+      "/Game/DataAsset/Decals_TMS": "listed by Slide's compat (not installed here)",
+      "/Game/DataTableFramework/Hubs/SlideZone/Decals_SlideZone": "qxZap - SlideZone fix (hub for Slide's tables, optional pak)",
+      "/Game/DataAsset/Decals_Slides": "SlideZone - Slide Industries Attachments (2 rows)",
+      "/Game/DataAsset/Decals_BoaterTown": "qxZap - Boater Town: Beyond the Waves (reserved 2026-12-22 for its decals; a missing table is skipped)"
+    },
+    "Buildings": {
+      "/Game/DataAsset/Buildings/Buildings_BoaterTown": "qxZap - Boater Town: Beyond the Waves (reserved 2026-12-22 for its buildings; a missing table is skipped)"
+    },
+    "Buffs": {
+      "/Game/DataAsset/Buffs/Buffs_BoaterTown": "qxZap - Boater Town: Beyond the Waves (reserved 2026-12-22 for its buffs; a missing table is skipped)"
     }
   },
   "reserved": {

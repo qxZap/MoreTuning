@@ -9,7 +9,7 @@ Everything else here is tooling that generates the `.uasset` files inside them.
 | | |
 |---|---|
 | **UAssetGUI** | `D:\MT\UAssetGUI.exe` (**v1.1.1**). **Not** `.\UAssetGUI.exe` in this repo — that is v1.0.4 and writes an older JSON schema; anything it exports fails to build again under the current game. |
-| **Mappings** | `MotorTown20261113` for the 2026-11-13 update (Steam build 26620253; only `MailBox_01_C` changed, no data table or game mode did, nothing to reserialize), `MotorTown20261112` for the 2026-11-12 update (Steam build 26597247; no struct changed, only six GameMode blueprints, DriveGameModeBP among them), `MotorTown20261111` for the 2026-11-11 update (Steam build 26547148; live dump merged over 720T6), `MotorTown720T6` for 0.7.20+T6 (2026-11-07; Arini's merge of the live dump over 721T1 -- a live dump alone lacks unloaded classes), `MotorTown721T1` for the 2026-11-02 update, `MotorTown720T1` for game 0.7.20 (`MotorTown719` for 0.7.19, `MotorTown718P1` for 0.7.18 tables). UAssetGUI resolves the name against `%LOCALAPPDATA%\UAssetGUI\Mappings\*.usmap`. Dump a fresh one after every game update. |
+| **Mappings** | `MotorTown721` for 0.7.21 (2026-12-22, Steam build 27589408; the current one), `MotorTown20261113` for the 2026-11-13 update (Steam build 26620253; only `MailBox_01_C` changed, no data table or game mode did, nothing to reserialize), `MotorTown20261112` for the 2026-11-12 update (Steam build 26597247; no struct changed, only six GameMode blueprints, DriveGameModeBP among them), `MotorTown20261111` for the 2026-11-11 update (Steam build 26547148; live dump merged over 720T6), `MotorTown720T6` for 0.7.20+T6 (2026-11-07; Arini's merge of the live dump over 721T1 -- a live dump alone lacks unloaded classes), `MotorTown721T1` for the 2026-11-02 update, `MotorTown720T1` for game 0.7.20 (`MotorTown719` for 0.7.19, `MotorTown718P1` for 0.7.18 tables). UAssetGUI resolves the name against `%LOCALAPPDATA%\UAssetGUI\Mappings\*.usmap`. Dump a fresh one after every game update. |
 | **Engine version** | The game is **UE 5.5.4** (crash context `EngineVersion`, 0.7.20). The tools here pass `VER_UE5_4` and that works for these unversioned assets; Arini's injector uses `VER_UE5_5`. Cooking with the installed UE 5.5 matches the game. |
 | **Packing** | `modp.bat <ModFolder>` — repak, then copy the pak into the game. |
 | **New paks start off** | The game's own mod review (main menu **Mods [Review]**, state in `%LOCALAPPDATA%\MotorTown\Saved\Config\Windows\CustomPak.ini` `[CustomPakStateV2]`) mounts a pak it has not seen before only after the player enables it: `UserEnabled=False, ReviewPending=True`. A rebuilt pak under a known name stays enabled. A brand-new mod that "does nothing" in game: check that list first. |
@@ -179,7 +179,9 @@ other mods. `DataTableFramework/convert_mod.py` converts a mod to this layout.
 > and register it, then rebuild the framework (`python DataTableFramework/run.py <Composite>`).
 > Build that table on a **plain** vanilla table (`Items_Etc`, not `Items`): `framework.make_table` keeps the
 > source's class, and a table made from a composite is a `CompositeDataTable` with no rows of its own -- it loads
-> empty. A shop's stock is the baked `RawAssets/ItemSellers_<map>.json`, not the vendor blueprint (CB Radio, 11-21).
+> empty. A shop's menu is the vendor blueprint's `MTVendorComponent.SellItems` (ship the vendor, e.g.
+> `Characters/NPC/Vendor_TechStore`). The baked `RawAssets/ItemSellers_<map>.json` does not drive it: on 12-21 a
+> Boater Town item added there at 24 sellers showed nowhere. The 11-21 note saying otherwise was confounded.
 
 Since 0.7.20 no pak in this repo ships a part table. `DataTableFramework/run.py`
 ships every composite the game has (14: VehicleParts, Vehicles, Items, Cargos,

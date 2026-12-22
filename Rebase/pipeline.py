@@ -19,7 +19,7 @@ REPO = os.path.join(HERE, "..")
 # NOT the UAssetGUI.exe in the repo root -- that one is v1.0.4 and writes an
 # older JSON schema, so anything it exports fails to build again on 0.7.19.
 UASSETGUI = r"D:\MT\UAssetGUI.exe"
-CURRENT_MAPPINGS = "MotorTown720T6"
+CURRENT_MAPPINGS = "MotorTown721"
 ENGINE_VERSION = "VER_UE5_4"
 
 VANILLA = r"D:\MT\Output\Exports\MotorTown\Content"
@@ -51,12 +51,12 @@ def to_json(uasset, out, mappings=CURRENT_MAPPINGS):
     # processes running at once, a table that parsed a minute earlier has come
     # back raw. A genuinely unparseable asset stays raw and only costs the retries.
     best = None
-    for _ in range(3):
+    for _ in range(8):
         if os.path.exists(tmp):
             os.remove(tmp)
         uassetgui("tojson", uasset, tmp, ENGINE_VERSION, mappings)
-        if not os.path.exists(tmp):
-            sys.exit(f"FAIL: could not read {uasset} with mappings {mappings}")
+        if not os.path.exists(tmp):  # as with writes: another UAssetGUI running can make it write nothing
+            continue
         with open(tmp, encoding="utf-8") as f:
             raw = f.read().count('"UAssetAPI.ExportTypes.RawExport')
         if best is None or raw < best:
@@ -64,6 +64,8 @@ def to_json(uasset, out, mappings=CURRENT_MAPPINGS):
             os.replace(tmp, out)
         if not raw:
             break
+    if best is None:
+        sys.exit(f"FAIL: could not read {uasset} with mappings {mappings}")
     return out
 
 
@@ -71,7 +73,10 @@ def from_json(src, out):
     for path in (out, out[: -len(".uasset")] + ".uexp"):
         if os.path.exists(path):
             os.remove(path)
-    uassetgui("fromjson", src, out, CURRENT_MAPPINGS)
+    for _ in range(3):  # with other UAssetGUIs running, a good file sometimes writes nothing
+        uassetgui("fromjson", src, out, CURRENT_MAPPINGS)
+        if os.path.exists(out):
+            break
     if not os.path.exists(out):
         sys.exit(f"FAIL: UAssetGUI wrote nothing for {src} -- usually an FName "
                  f"missing from the NameMap, or a duplicated property in a row")

@@ -89,6 +89,8 @@ def mesh_materials(package, roots=(VANILLA,)):
         path = next((os.path.join(r, rel) for r in roots if os.path.isfile(os.path.join(r, rel))),
                     None)
         found = []
+        if not path:
+            return []  # not cached: the mesh may be exported later (12-22: the 0.7.21 cars stayed unpaintable)
         if path:
             mesh = json.load(open(to_json(path, os.path.join(WORK, "paint_mesh.json")),
                                   encoding="utf-8"))

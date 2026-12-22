@@ -42,15 +42,25 @@ PREFIX = synth.PREFIX
 # The hulls the MaK family and the ship gearbox go on: the container ship and Arini's three carriers
 # (2026-11-16: C0705_OilTanker, C0706_GrainCarrier, C0707_OreCarrier, all copies of the freighter).
 SHIPS = ["C0701_ContainerShip", "C0705_OilTanker", "C0706_GrainCarrier", "C0707_OreCarrier"]
+# 2026-11-24 (user: every ship on our own marine engines, no truck diesels): the Caterpillar 35xx family also goes on
+# Boater Town's yacht, car ferry and both Harbor Coasters (stock: yacht 3512C, ferry + coasters 3516C), with one new
+# reverse-reduction gear for those four. Only VehicleKeys grow; the tug's own rows are otherwise unchanged.
+CAT_HULLS = ["C0700_Tugboat", "C0708_SuperYacht", "C0715_CarFerry", "C0720_CoasterCargo", "C0721_CoasterContainer"]
+COASTAL = ["C0708_SuperYacht", "C0715_CarFerry", "C0720_CoasterCargo", "C0721_CoasterContainer"]
+# 2026-11-25 (user: the coasters roar like a tanker, they get their own engine): the two coasters alone, on their own
+# Cat 3516C row. Not the tug: adding the tug to the list would let the tug fit a coasters-only part.
+COASTERS = ["C0720_CoasterCargo", "C0721_CoasterContainer"]
 
-def marine(asset, name, hp, nm, rpm, mass, inertia, boat):
+def marine(asset, name, hp, nm, rpm, mass, inertia, boat, sound=None, idle=None):
     """One engine; the family's sound, starter share and idle come from the boat (2026-11-11 tests: the tug idles at
     0.05, the ship's 600 rpm engine only just failed to at 0.12; 2026-11-13: at 0.2 it still died, 149 rpm then 0 in
-    neutral, so 0.35)."""
-    tug = boat == "C0700_Tugboat"
-    return dict(sound="dd1671" if tug else "om502", asset=asset, name=name, family="truck", ref="C18_550HP",
+    neutral, so 0.35).
+    sound/idle override that pair (2026-11-25: the coasters are not the tug, but they want its Detroit note)."""
+    tug = boat == "C0700_Tugboat" or (isinstance(boat, list) and "C0700_Tugboat" in boat)   # the Cat family's sound/idle
+    return dict(sound=sound or ("dd1671" if tug else "om502"), asset=asset, name=name, family="truck", ref="C18_550HP",
                 curve="DieselTruck", hp=hp, torque=nm * 12000, rpm=rpm, mass=mass, inertia=inertia, jake=0,
-                starter_rpm=round(rpm * 0.475), idle=0.05 if tug else 0.35, boat=boat, per_nm=12000)
+                starter_rpm=round(rpm * 0.475), idle=(0.05 if tug else 0.35) if idle is None else idle,
+                boat=boat, per_nm=12000)
 
 
 def petrol(asset, name, hp, rpm, mass, inertia, boat, sound):
@@ -65,9 +75,11 @@ def petrol(asset, name, hp, rpm, mass, inertia, boat, sound):
 # Upgrades in the garage, one family per boat (the user: "upgradable things within the service menu"). Real ratings;
 # torque = hp * 745.7 / (2 pi rpm / 60). The middle one of each is the boat's stock engine.
 ENGINES = [
-    marine("Marine3508C_1200HP", "Caterpillar 3508C Marine 1200HP", 1200, 5341, 1600, 5000, 285_000, "C0700_Tugboat"),
-    marine("Marine3512C_1800HP", "Caterpillar 3512C Marine 1800HP", 1800, 8000, 1600, 7000, 400_000, "C0700_Tugboat"),
-    marine("Marine3516C_2575HP", "Caterpillar 3516C Marine 2575HP", 2575, 11460, 1600, 8700, 500_000, "C0700_Tugboat"),
+    marine("Marine3508C_1200HP", "Caterpillar 3508C Marine 1200HP", 1200, 5341, 1600, 5000, 285_000, CAT_HULLS),
+    marine("Marine3512C_1800HP", "Caterpillar 3512C Marine 1800HP", 1800, 8000, 1600, 7000, 400_000, CAT_HULLS),
+    marine("Marine3516C_2575HP", "Caterpillar 3516C Marine 2575HP", 2575, 11460, 1600, 8700, 500_000, CAT_HULLS),
+    marine("Marine3516C_Coaster2575HP", "Caterpillar 3516C Marine 2575HP (Harbor Coaster)", 2575, 11460, 1600, 8700,
+           500_000, COASTERS, sound="dd1671", idle=0.05),
     marine("MaK6M32C_4000HP", "MaK 6M32C Marine 4000HP", 4000, 47750, 600, 31000, 3_000_000, SHIPS),
     marine("MaK8M32C_5400HP", "MaK 8M32C Marine 5400HP", 5400, 64000, 600, 40000, 4_000_000, SHIPS),
     marine("MaK9M32C_6000HP", "MaK 9M32C Marine 6000HP", 6000, 71620, 600, 45000, 4_500_000, SHIPS),
@@ -83,6 +95,8 @@ ENGINES = [
 ]
 BOXES = [
     dict(asset="MarineGear_Tug", name="Marine Reverse Gear 5:1 (Tug)", ratio=5.0, mass=2000, cost=40000, boat="C0700_Tugboat"),
+    dict(asset="MarineGear_Coastal", name="Marine Reverse-Reduction Gear 3:1 (Yacht, Ferry, Coaster)", ratio=3.0, mass=3500,
+         cost=60000, boat=COASTAL),
     dict(asset="MarineGear_Ship", name="Marine Reverse-Reduction Gear 4:1 (Ship)", ratio=4.0, mass=8000, cost=120000,
          boat=SHIPS),
     dict(asset="MarineGear_Tender", name="Outboard Lower Unit 2.15:1 (Tender)", ratio=2.15, mass=20, cost=3000, boat="C0702_TenderBoat"),

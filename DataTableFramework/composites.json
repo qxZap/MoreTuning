@@ -50,6 +50,7 @@
       "/Game/DataAsset/CharacterBody/CharacterBodyParts_Glasses"
     ],
     "mod_tables": [
+      "/Game/DataTableFramework/Hubs/SlideZone/CharacterBodyParts_SlideZone",
       "/Game/DataAsset/CharacterBody/CharacterBodyParts_Slides",
       "/Game/DataAsset/CharacterBody/CharacterBodyParts_Biceps"
     ]
@@ -130,12 +131,15 @@
     ],
     "mod_tables": [
       "/Game/DataAsset/Items/Items_MajasDetailWorks",
+      "/Game/DataTableFramework/Hubs/SlideZone/Items_SlideZone",
       "/Game/DataAsset/Items/Items_SlidesAttachments",
       "/Game/DataAsset/Items/Items_SlidesDashboards",
       "/Game/DataAsset/Items/Items_MoreAttachments",
       "/Game/DataAsset/Items/Items_SlidesHarbour",
       "/Game/DataAsset/Items/Items_ProxyRepair",
-      "/Game/DataAsset/Items/Items_SlidesPlaceables"
+      "/Game/DataAsset/Items/Items_SlidesPlaceables",
+      "/Game/DataAsset/Items/Items_CBRadio",
+      "/Game/DataAsset/Items/Items_BoaterTown"
     ]
   },
   {
@@ -201,7 +205,9 @@
       "/Game/RakMods/HeavyHaulPack/Parts/RHHP_Misc",
       "/Game/DataAsset/VehicleParts/VehicleParts_Biceps",
       "/Game/DataAsset/VehicleParts/VehicleParts_BoaterTown",
+      "/Game/DataAsset/VehicleParts/VehicleParts_RanchWoodRack",
       "/Game/DataAsset/VehicleParts/VehicleParts_ProxyWorkStar",
+      "/Game/DataTableFramework/Hubs/SlideZone/VehicleParts_SlideZone",
       "/Game/DataAsset/VehicleParts/VehicleParts_SlidesSZ745",
       "/Game/DataAsset/VehicleParts/VehicleParts_SlidesSI500XL",
       "/Game/DataAsset/VehicleParts/VehicleParts_SlidesC500Chassis",
@@ -223,6 +229,7 @@
       "/Game/DataAsset/VehicleParts/VehicleParts_ProxyTrackLoaderEngine",
       "/Game/DataAsset/VehicleParts/VehicleParts_ProxyTrackLoaderTrans",
       "/Game/DataAsset/VehicleParts/VehicleParts_SuspensionTuning",
+      "/Game/DataAsset/VehicleParts/VehicleParts_RascalHeavyHaul",
       "/Game/ReservedRegistration/Slots/Slot01/DT_VehicleParts",
       "/Game/ReservedRegistration/Slots/Slot02/DT_VehicleParts",
       "/Game/ReservedRegistration/Slots/Slot03/DT_VehicleParts",
@@ -272,7 +279,8 @@
       "/Game/DataAsset/Vehicles/Vehicles_Bike",
       "/Game/DataAsset/Vehicles/Vehicles_Wrecker",
       "/Game/DataAsset/Vehicles/Vehicles_Special",
-      "/Game/DataAsset/Vehicles/Vehicles_Ambulance"
+      "/Game/DataAsset/Vehicles/Vehicles_Ambulance",
+      "/Game/DataAsset/Vehicles/Vehicles_Caravan"
     ],
     "mod_tables": [
       "/Game/DataAsset/Vehicles/Vehicles_Arini",
@@ -287,6 +295,7 @@
       "/Game/DataAsset/Vehicles/Vehicles_ProxyTechStepDeck",
       "/Game/DataAsset/Vehicles/Vehicles_ProxyWorkStar",
       "/Game/DataAsset/Vehicles/Vehicles_ProxyForklift",
+      "/Game/DataTableFramework/Hubs/SlideZone/Vehicles_SlideZone",
       "/Game/DataAsset/Vehicles/Vehicles_SlidesTCC",
       "/Game/DataAsset/Vehicles/Vehicles_SlidesSZ745",
       "/Game/DataAsset/Vehicles/Vehicles_SlidesWorkStar7600",
@@ -321,6 +330,7 @@
       "/Game/DataAsset/Vehicles/Vehicles_SlidesProxyStinger9",
       "/Game/DataAsset/Vehicles/Vehicles_ProxyHighwayHauler",
       "/Game/DataAsset/Vehicles/Vehicles_ProxyTrackLoader",
+      "/Game/DataAsset/Vehicles/Vehicles_RascalHeavyHaul",
       "/Game/ReservedRegistration/Slots/Slot01/DT_Vehicles",
       "/Game/ReservedRegistration/Slots/Slot02/DT_Vehicles",
       "/Game/ReservedRegistration/Slots/Slot03/DT_Vehicles",

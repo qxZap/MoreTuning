@@ -3,6 +3,8 @@
     python Rebase/reserialize.py <old_mappings>[,<older>...] <folder> [<folder> ...]
     python Rebase/reserialize.py demo
 
+RESERIALIZE_SHARD=i/n does the i-th of n parts of the files, so n runs can share the work.
+
 Unversioned properties are written by index into the class's property list
 (super classes first). When an update removes or inserts a property anywhere
 but the end, every later index shifts and the asset reads back wrong -- 0.7.20
@@ -19,6 +21,7 @@ import json
 import os
 import shutil
 import sys
+import zlib
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -71,9 +74,15 @@ def shifted(old, new):
 
 
 def classes_of(table):
+    """Classes the asset exports, plus a data table's row struct (its rows are written by that layout)."""
     imports = table["Imports"]
     return {imports[-e["ClassIndex"] - 1]["ObjectName"] for e in table["Exports"]
-            if isinstance(e.get("ClassIndex"), int) and e["ClassIndex"] < 0}
+            if isinstance(e.get("ClassIndex"), int) and e["ClassIndex"] < 0} | {
+        i["ObjectName"] for i in imports if i["ClassName"] == "ScriptStruct"}
+
+
+def contents(table):
+    return [(e.get("Data"), (e.get("Table") or {}).get("Data")) for e in table["Exports"]]
 
 
 def raw_count(table):
@@ -148,7 +157,8 @@ def run(old_mappings, folders):
         layouts.append((m, shifted(old, new)))
         print(f"{len(layouts[-1][1])} classes changed layout {m} -> {CURRENT_MAPPINGS}")
     names = set().union(*(moved for _, moved in layouts))
-    work = os.path.join(WORK, "reserialize")
+    shard, shards = map(int, os.environ.get("RESERIALIZE_SHARD", "0/1").split("/"))
+    work = os.path.join(WORK, "reserialize", str(shard))
     os.makedirs(work, exist_ok=True)
     done = skipped = 0
     failed = []
@@ -158,6 +168,8 @@ def run(old_mappings, folders):
                 if not f.endswith(".uasset"):
                     continue
                 path = os.path.join(dirpath, f)
+                if zlib.crc32(path.encode()) % shards != shard:
+                    continue
                 with open(path, "rb") as fh:
                     header = fh.read()
                 if not any(c.encode() in header for c in names):  # a class it exports is in its name map
@@ -195,6 +207,9 @@ def run(old_mappings, folders):
                 after = load(to_json(out, os.path.join(work, "check.json")))
                 if raw_count(after) or len(after["Exports"]) != len(before["Exports"]):
                     failed.append(f"{path}: still reads raw under {CURRENT_MAPPINGS}")
+                    continue
+                if contents(after) != contents(before):
+                    failed.append(f"{path}: reads back with different values")
                     continue
                 for ext in (".uasset", ".uexp"):
                     shutil.copy2(out[:-len(".uasset")] + ext, path[:-len(".uasset")] + ext)

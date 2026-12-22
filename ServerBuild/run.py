@@ -33,6 +33,7 @@ import re
 import shutil
 import subprocess
 import sys
+from concurrent.futures import ThreadPoolExecutor
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, ".."))
@@ -185,9 +186,11 @@ def register(doc, name):
 
 def fix_engine(path, have, mine):
     """Repoint one engine's sound imports. Returns a list of (prop, old, new)."""
-    work_json = os.path.join(WORK, "engine.json")
+    work_json = os.path.join(WORK, os.path.basename(path)[:-7] + ".engine.json")  # its own file: engines are built in parallel
     to_json(path, work_json)
     doc = json.load(io.open(work_json, encoding="utf-8"))
+    if any("RawExport" in e["$type"] for e in doc["Exports"]):
+        sys.exit(os.path.basename(path) + " could not be parsed")
     imps = doc["Imports"]
 
     # A package import shared by two cues cannot be repointed two ways. It does
@@ -254,7 +257,18 @@ def fix_engine(path, have, mine):
 
     if changed:
         json.dump(doc, io.open(work_json, "w", encoding="utf-8"), indent=2)
-        from_json(work_json, path)
+        # With several UAssetGUIs running, one now and then writes a damaged file and says nothing
+        # (9 of 164 engines, 2026-12-22): read each back, and write it again until it matches.
+        want = [e.get("Data") for e in doc["Exports"]]
+        for _ in range(6):
+            from_json(work_json, path)
+            back = json.load(io.open(to_json(path, work_json + ".check"), encoding="utf-8"))
+            if [e.get("Data") for e in back["Exports"]] == want:
+                break
+        else:
+            sys.exit(os.path.basename(path) + " does not read back as written")
+        os.remove(work_json + ".check")
+    os.remove(work_json)
     return changed
 
 
@@ -300,8 +314,9 @@ def build(pack=False):
     engine_root = os.path.join(OUT, "MotorTown", "Content", ENGINE_DIR)
     engines = sorted(f for f in os.listdir(engine_root) if f.endswith(".uasset"))
     touched = 0
-    for i, f in enumerate(engines, 1):
-        changed = fix_engine(os.path.join(engine_root, f), have, mine)
+    with ThreadPoolExecutor(6) as pool:
+        results = list(pool.map(lambda f: fix_engine(os.path.join(engine_root, f), have, mine), engines))
+    for i, (f, changed) in enumerate(zip(engines, results), 1):
         if changed:
             touched += 1
             print("  [%3d/%d] %s" % (i, len(engines), f[:-7]))

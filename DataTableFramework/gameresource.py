@@ -1,9 +1,12 @@
 """The framework's GameResource and Decals composite: rtwin's slot decals, and the one GameResource every mod can share.
 
 Vanilla Decals (/Game/DataAsset/Decals) is a plain DataTable, so nothing can add rows to it the way the framework adds
-mod tables to the 14 composites. GameResource names the table the game reads; the framework's copy points Decals at
-/Game/DataTableFramework/Decals/Decals, a composite of vanilla Decals and rtwin's Slot01..32 DT_Decals (registry
-"reserved" style: listed, not stubbed -- a missing parent is skipped).
+mod tables to the 14 composites. The fix: ship a CompositeDataTable AT that same default path (overriding vanilla's
+plain table, exactly as Slide's compat does), so GameResource -- vanilla's or Arini's -- reads it with no redirect. Its
+parents are the framework's own Decals_Vanilla (a copy of vanilla's 509 rows, since the composite cannot parent itself),
+then the registered mod decal tables (registry "adopted" -> "Decals", in Slide's-compat order), then rtwin's Slot01..32
+DT_Decals. A missing parent is skipped. The Slot01 slot is Overlord's own composite over DT_HX8_Decals, so the slots
+reach those 9 rows without the framework naming that one mod's table.
 
 The framework ships only the Decals composite, never GameResource (the user, 19 Nov): a GameResource in the framework
 outranks every mod's and carried Arini's world map bounds to players without the Arini Map, whose roads then sat shifted on
@@ -19,14 +22,17 @@ import os
 import subprocess
 import sys
 import tempfile
+import uuid
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import run  # noqa: E402
-from run import MOD, WORK, add_import, imp, load, props, save, add_parents  # noqa: E402
+from run import MOD, WORK, add_import, imp, load, make_table, props, save, write_table, add_parents  # noqa: E402
 from pipeline import VANILLA, from_json, register_names, to_json  # noqa: E402
 
-DECALS = "/Game/DataTableFramework/Decals/Decals"
+DECALS = "/Game/DataAsset/Decals"            # ship the composite at the game's own default path
+DECALS_OLD = "/Game/DataTableFramework/Decals/Decals"  # Arini up to 12 Nov points its GameResource here
+DECALS_VANILLA = "/Game/DataAsset/Decals_Vanilla"  # our copy of vanilla's rows: the composite's first parent
 SLOTS = 32
 TEMPLATE_COMPOSITE = "Buffs"  # a small vanilla composite to build the Decals composite on
 ARINI_PATCH = r"D:\MTLiveMap\dtf_patches\gameresource_worldmap.json"
@@ -88,38 +94,56 @@ def redirect_decals(gr):
     gr["Generations"][0]["NameCount"] = len(gr["NameMap"])
 
 
-def decals_composite():
-    """A composite with vanilla Decals' row struct, no rows of its own (the game rebuilds a composite from its
-    parents on load -- how every framework parent's rows reach the game), parents vanilla Decals + the slots."""
-    van = load(to_json(os.path.join(VANILLA, "DataAsset", "Decals.uasset"), os.path.join(WORK, "Decals.vanilla.json")))
-    struct = imp(van, props(van["Exports"][0])["RowStruct"]["Value"])
+def build_decals_vanilla(van):
+    """Our own copy of vanilla Decals' rows at /Game/DataAsset/Decals_Vanilla -- the composite's first parent, since a
+    composite at /Game/DataAsset/Decals cannot parent itself. By value identical to vanilla (and to Maja's/Slide's
+    copies), so shadowing them at _99_P loses nothing."""
+    rows = van["Exports"][0]["Table"]["Data"]
+    table = make_table(van, DECALS_VANILLA, rows)
+    write_table(table, DECALS_VANILLA, MOD)
+    return len(rows)
+
+
+def composite_at(package, like, packages):
+    """A composite at `package` with `like`'s row struct, no rows of its own (the game rebuilds a composite from its
+    parents on load -- how every framework parent's rows reach the game) and exactly `packages` as parents, in order."""
+    struct = imp(like, props(like["Exports"][0])["RowStruct"]["Value"])
     table, _ = run.composite(TEMPLATE_COMPOSITE)
     table = copy.deepcopy(table)
     e = table["Exports"][0]
     rs = props(e)["RowStruct"]
     old = table["Imports"][-rs["Value"] - 1]
     old["ObjectName"] = struct["ObjectName"]  # same class (ScriptStruct) and package (/Script/MotorTown)
-    assert table["Imports"][-old["OuterIndex"] - 1]["ObjectName"] == imp(van, struct["OuterIndex"])["ObjectName"]
+    assert table["Imports"][-old["OuterIndex"] - 1]["ObjectName"] == imp(like, struct["OuterIndex"])["ObjectName"]
     e["Table"]["Data"] = []
-    # parents: replace the template's with vanilla Decals, then the slots
+    # later wins a same-named row
     plist = props(e)["ParentTables"]["Value"]
     first = table["Imports"][-plist[0]["Value"] - 1]
-    table["Imports"][-first["OuterIndex"] - 1]["ObjectName"] = "/Game/DataAsset/Decals"
-    first["ObjectName"], first["ClassName"] = "Decals", "DataTable"
+    table["Imports"][-first["OuterIndex"] - 1]["ObjectName"] = packages[0]
+    first["ObjectName"], first["ClassName"] = packages[0].rsplit("/", 1)[1], "DataTable"
     del plist[1:]
-    add_parents(table, [f"/Game/ReservedRegistration/Slots/Slot{i:02d}/DT_Decals" for i in range(1, SLOTS + 1)])
-    name = DECALS.rsplit("/", 1)[1]
-    table["FolderName"] = DECALS
+    add_parents(table, packages[1:])
+    name = package.rsplit("/", 1)[1]
+    table["FolderName"] = package
+    table["PackageGuid"] = "{" + str(uuid.uuid4()).upper() + "}"
     e["ObjectName"] = name
-    register_names(table, [DECALS, name, struct["ObjectName"], "/Game/DataAsset/Decals", "Decals", "DataTable"])
+    register_names(table, [package, name, struct["ObjectName"], packages[0], packages[0].rsplit("/", 1)[1], "DataTable"])
     table["Generations"][0]["NameCount"] = len(table["NameMap"])
     return table, struct["ObjectName"]
 
 
-def write(table, package, tag):
+def decals_composite(van, package=DECALS):
+    """The framework's Decals: Decals_Vanilla, the registered mod decal tables, then the slots."""
+    mods = run.adopted("Decals")
+    slots = [f"/Game/ReservedRegistration/Slots/Slot{i:02d}/DT_Decals" for i in range(1, SLOTS + 1)]
+    table, struct = composite_at(package, van, [DECALS_VANILLA] + mods + slots)
+    return table, struct, mods
+
+
+def write(table, package, tag, content=MOD):
     src = os.path.join(WORK, f"{tag}.json")
     save(table, src)
-    out = os.path.join(MOD, *package[len("/Game/"):].split("/")) + ".uasset"
+    out = os.path.join(content, *package[len("/Game/"):].split("/")) + ".uasset"
     os.makedirs(os.path.dirname(out), exist_ok=True)
     built = from_json(src, out)
     return load(to_json(built, os.path.join(WORK, f"{tag}.check.json")))
@@ -127,10 +151,16 @@ def write(table, package, tag):
 
 def main():
     os.makedirs(WORK, exist_ok=True)
-    table, struct = decals_composite()
+    van = load(to_json(os.path.join(VANILLA, "DataAsset", "Decals.uasset"), os.path.join(WORK, "Decals.vanilla.json")))
+    n_van = build_decals_vanilla(van)
+    table, struct, mods = decals_composite(van)
     back = write(table, DECALS, "Decals.framework")
-    assert run.is_composite(back) and run.parents(back)[0] == "/Game/DataAsset/Decals" and len(run.parents(back)) == SLOTS + 1, run.parents(back)[:3]
-    print(f"  Decals composite: {struct}, vanilla Decals + {SLOTS} slots")
+    assert run.is_composite(back) and run.parents(back)[0] == DECALS_VANILLA and len(run.parents(back)) == 1 + len(mods) + SLOTS, run.parents(back)[:3]
+    print(f"  Decals_Vanilla: {n_van} rows")
+    print(f"  Decals composite at {DECALS}: {struct}, Decals_Vanilla + {len(mods)} mod tables + {SLOTS} slots ({len(run.parents(back))} parents)")
+    old = write(decals_composite(van, DECALS_OLD)[0], DECALS_OLD, "Decals.oldpath")  # same list at the old path
+    assert run.parents(old) == run.parents(back), run.parents(old)[:3]
+    print(f"  Decals composite at {DECALS_OLD}: same parents, for older Arini")
     stale = os.path.join(MOD, "DataAsset")
     for f in ("GameResource.uasset", "GameResource.uexp"):
         if os.path.exists(os.path.join(stale, f)):
